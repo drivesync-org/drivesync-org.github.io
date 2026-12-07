@@ -1,7 +1,7 @@
 # DriveSync website
 
 Public website for DriveSync, an independent Google Drive client for Linux.
-This standalone `web` branch contains the website; application development remains on `main`.
+This repository contains the website; application development remains in the DriveSync application repository.
 
 ## Development
 
@@ -15,7 +15,7 @@ npm run build
 npm run preview
 ```
 
-Open the printed local URL under `/drivesync/`. Vite builds the application,
+Open the printed local URL at `/`. Vite builds the application,
 development, donations, privacy and terms pages as separate HTML entry points. Each URL
 can be opened directly on GitHub Pages.
 
@@ -28,10 +28,10 @@ fonts (Latin regular and bold, via Fontsource) and screenshots are served locall
 
 ## Publication
 
-The GitHub Actions workflow validates and builds pushes to `web`, then deploys
+The GitHub Actions workflow validates and builds pushes to `main`, then deploys
 `dist/` to GitHub Pages. Repository Settings → Pages must use GitHub Actions as
-the publishing source. The expected project URL is
-https://rafatosta.github.io/drivesync/.
+the publishing source. The expected organization website URL is
+https://drivesync-org.github.io/.
 
 ## Content
 
@@ -49,4 +49,4 @@ Run `npm test` for locale selection and translation coverage checks.
 
 ## Terms of service
 
-The bilingual terms of service are published at `/drivesync/termos/` and reuse the existing language selector and translation dictionary. The site's legal text describes the current technical preview and links to the GPL-3.0-only license in the `main` branch.
+The bilingual terms of service are published at `/termos/` and reuse the existing language selector and translation dictionary. The site's legal text describes the current technical preview and links to the GPL-3.0-only license in the `main` branch.
