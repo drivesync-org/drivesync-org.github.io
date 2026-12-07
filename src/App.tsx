@@ -1,7 +1,7 @@
 import { useI18n } from '@/i18n/useI18n';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Code2, Download, Github, Heart, Menu, Moon, Sun } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Code2, Download, Folder, Github, Heart, Monitor, Menu, Moon, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Screenshot } from '@/components/screenshot';
 import { ScreenshotGallery } from '@/components/screenshot-gallery';
@@ -15,6 +15,10 @@ const pages = [{
   id: 'app',
   label: 'Aplicativo',
   path: ''
+}, {
+  id: 'download',
+  label: 'Download',
+  path: 'download/'
 }, {
   id: 'development',
   label: 'Desenvolvimento',
@@ -59,10 +63,10 @@ function Application() {
     t
   } = useI18n();
   return <>
-    <section className="hero"><div className="hero-copy"><p className="eyebrow"><span className="status-dot" /> {t("Pr\xE9via t\xE9cnica \xB7 Linux")}</p><h1>{t("Google Drive,")}<br /><span>{t("no seu Linux.")}</span></h1><p className="lede">{t("Escolha suas pastas. Acompanhe os arquivos.")}<br className="desktop-break" /> {t("Mantenha uma c\xF3pia por perto.")}</p><div className="hero-actions"><Button nativeButton={false} size="lg" render={<a href={installer} />}>{t("Baixar prévia Flatpak")} <Download /></Button><RepositoryLink /></div><p className="hero-footnote">{t("Um cliente independente, com c\xF3digo aberto.")} <a className="gallery-jump" href="#galeria">{t("Explorar as telas \u2193")}</a></p></div><div className="hero-aside"><img src={`${base}icon.svg`} alt="" width="128" height="128" /><p>{t("Feito para Linux.")}<br />{t("Com aten\xE7\xE3o ao seu desktop.")}</p><span>{t("GTK4 / Libadwaita")}</span></div></section>
+    <section className="hero"><div className="hero-copy"><p className="eyebrow"><span className="status-dot" /> {t("Pr\xE9via t\xE9cnica \xB7 Linux")}</p><h1>{t("Google Drive,")}<br /><span>{t("no seu Linux.")}</span></h1><p className="lede">{t("Escolha suas pastas. Acompanhe os arquivos.")}<br className="desktop-break" /> {t("Mantenha uma c\xF3pia por perto.")}</p><div className="hero-actions"><Button nativeButton={false} size="lg" render={<a href={`${base}download/`} />}>{t("Download")} <Download /></Button><RepositoryLink /></div><p className="hero-footnote">{t("Um cliente independente, com c\xF3digo aberto.")} <a className="gallery-jump" href="#galeria">{t("Explorar as telas \u2193")}</a></p></div><div className="hero-aside"><img src={`${base}icon.svg`} alt="" width="128" height="128" /><p>{t("Feito para Linux.")}<br />{t("Com aten\xE7\xE3o ao seu desktop.")}</p><span>{t("GTK4 / Libadwaita")}</span></div></section>
     <div className="hero-image"><div className="image-heading"><span>{t("DriveSync em uso")}</span><span>{t("Capturas ilustrativas / dados fictícios")}</span></div><Screenshot src="dashboard.png" title={t("Painel do DriveSync com m\xFAltiplas contas")} description={t("Contas e pastas em um s\xF3 lugar. Captura com contas fict\xEDcias e estados demonstrativos.")} /></div>
     <section className="section feature-section"><div className="section-heading"><p className="eyebrow">{t("O aplicativo")}</p><h2>{t("Menos dist\xE2ncia entre")}<br />{t("o Drive e seus arquivos.")}</h2></div><div className="feature-list">{[['Mais de uma conta', 'Conecte contas Google com configurações independentes. Escolha uma pasta do Drive e uma pasta local para cada conta.'], ["Sincronização bidirecional", "Sincronize arquivos e pastas nos dois sentidos, incluindo alterações de conteúdo, renomeações e movimentações verificadas. Documentos nativos do Google podem ser abertos no navegador."], ['Atividade à vista', 'Acompanhe o progresso e o histórico. Pause ou retome uma sincronização e escolha entre verificações periódicas ou manuais.']].map(([title, text]) => <article key={title}><Check size={18} /><div><h3>{t(title)}</h3><p>{t(text)}</p></div></article>)}</div></section>
-    <section className="section editorial"><h2>{t("Integrações com o desktop")}</h2><div><p><a className="text-link" href={`${organization}/gnome-shell`}>{t("Extensão GNOME Shell")} <ArrowUpRight size={16} /></a></p><p><a className="text-link" href={`${organization}/nautilus`}>{t("Extensão Nautilus")} <ArrowUpRight size={16} /></a></p><p><a className="text-link" href={organization}>{t("Organização no GitHub")} <Github size={16} /></a></p></div></section>
+    
     <ScreenshotGallery />
     <section id="disponibilidade" className="section availability"><p className="eyebrow">{t("Antes de come\xE7ar")}</p><div className="availability-grid"><h2>{t("Ainda \xE9 uma pr\xE9via.")}<br />{t("Vale conhecer os limites.")}</h2><div><p>{t("O DriveSync oferece sincronização bidirecional de arquivos compatíveis e resolução assistida de conflitos. Operações de exclusão e recuperação dependem das permissões, das configurações e das verificações de segurança.")}</p><p>{t("Instaladores Flatpak experimentais para Linux x86_64 estão disponíveis no GitHub Actions. A verificação do login Google ainda está pendente; contas institucionais podem ter restrições adicionais.")}</p><p><strong>{t("Teste com arquivos que voc\xEA possa recriar. O DriveSync n\xE3o \xE9 um servi\xE7o de backup.")}</strong></p><a className="text-link" href={`${base}desenvolvimento/`}>{t("Ver o estado do desenvolvimento")} <ArrowRight size={16} /></a></div></div></section>
     <section className="section closing"><div><p className="eyebrow">{t("Projeto independente")}</p><h2>{t("Voc\xEA pode fazer parte.")}</h2><p>{t("Um relato bem descrito, um teste cuidadoso ou uma contribui\xE7\xE3o ajudam o projeto a avan\xE7ar.")}</p></div><div className="closing-links"><a href={`${base}desenvolvimento/`}>{t("Contribuir com o projeto")} <Code2 size={20} /></a><a href={`${base}doacoes/`}>{t("Apoiar com uma doa\xE7\xE3o")} <Heart size={20} /></a></div></section>
@@ -79,6 +83,38 @@ function Development() {
     <section className="section"><h2>{t("Tr\xEAs maneiras de participar")}</h2><div className="participation"><article><h3>{t("Relatar um problema")}</h3><p>{t("Conte o que esperava, o que aconteceu e como reproduzir. Remova dados pessoais dos registros.")}</p><a className="text-link" href={`${repo}/issues`}>{t("Abrir uma issue")} <ArrowUpRight size={16} /></a></article><article><h3>{t("Testar os fluxos")}</h3><p>{t("Consulte as instru\xE7\xF5es de desenvolvimento e use contas e arquivos de teste substitu\xEDveis.")}</p><RepositoryLink>{t("Consultar instru\xE7\xF5es")}</RepositoryLink></article><article><h3>{t("Contribuir com c\xF3digo")}</h3><p>{t("Converse sobre o escopo e consulte as orienta\xE7\xF5es do reposit\xF3rio antes de iniciar mudan\xE7as maiores.")}</p><RepositoryLink>{t("Explorar o c\xF3digo")}</RepositoryLink></article></div></section>
     <section className="section faq"><h2>{t("Perguntas frequentes")}</h2><Accordion>{[['O aplicativo exige GNOME?', 'Não. O DriveSync é um cliente para Linux. GTK4 e Libadwaita orientam a interface; integrações como segundo plano e início de sessão precisam ser validadas nos ambientes de destino.'], ['Já existe uma versão estável para instalar?', "Ainda não há uma versão estável anunciada. Instaladores Flatpak experimentais estão disponíveis no GitHub Actions; consulte as instruções de instalação no repositório."], ["A sincronização bidirecional já está disponível?", "Sim, para arquivos e operações compatíveis. O aplicativo permanece experimental, e operações não suportadas ou incertas podem exigir intervenção."]].map(([question, answer]) => <AccordionItem value={question} key={question}><AccordionTrigger>{t(question)}</AccordionTrigger><AccordionContent>{t(answer)}</AccordionContent></AccordionItem>)}</Accordion></section></>;
 }
+// Set each URL when its distribution channel is ready. Null renders a disabled action.
+const downloadUrls: { flathub: string | null; gnomeShell: string | null; nautilus: string | null; dolphin: string | null } = {
+  flathub: null,
+  gnomeShell: null,
+  nautilus: null,
+  dolphin: null,
+};
+
+function DownloadAction({ url, label }: { url: string | null; label: string }) {
+  const { t } = useI18n();
+  return <div className="download-action">{url ? <Button nativeButton={false} render={<a href={url} />}><Download size={16} /> {label}</Button> : <><Button disabled><Download size={16} /> {label}</Button><span className="download-status">{t("Em breve")}</span></>}</div>;
+}
+
+function Downloads() {
+  const { t } = useI18n();
+  return <>
+    <PageHeading eyebrow={t("Download")} title={t("Instale o DriveSync.")}>{t("Escolha o aplicativo para Linux e as integrações opcionais para seu ambiente de trabalho.")}</PageHeading>
+    <section className="download-main" aria-labelledby="download-app-title">
+      <img src={base + 'icon.svg'} alt="" width="96" height="96" />
+      <div><h2 id="download-app-title">DriveSync</h2><p>{t("Aplicativo principal · Linux")}</p><p>{t("A distribuição oficial será realizada pelo Flathub, no formato Flatpak.")}</p><DownloadAction url={downloadUrls.flathub} label={t("Obter no Flathub")} /></div>
+    </section>
+    <section className="section" aria-labelledby="desktop-integrations-title"><h2 id="desktop-integrations-title">{t("Integrações com o desktop")}</h2><p>{t("As extensões são opcionais e complementam o aplicativo principal.")}</p>
+      <div className="download-grid">
+        <article className="download-card"><Monitor size={32} aria-hidden="true" /><h3>{t("Extensão GNOME Shell")}</h3><p>{t("Acompanhe o estado da sincronização diretamente no painel do GNOME.")}</p><DownloadAction url={downloadUrls.gnomeShell} label={t("Baixar extensão")} /></article>
+        <article className="download-card"><Folder size={32} aria-hidden="true" /><h3>Nautilus</h3><p>{t("Integração com o gerenciador de arquivos do GNOME, com indicadores e ações de sincronização.")}</p><DownloadAction url={downloadUrls.nautilus} label={t("Baixar extensão")} /></article>
+        <article className="download-card"><Folder size={32} aria-hidden="true" /><h3>Dolphin</h3><p>{t("Integração planejada com o gerenciador de arquivos do KDE Plasma.")}</p><DownloadAction url={downloadUrls.dolphin} label={t("Baixar extensão")} /></article>
+      </div>
+    </section>
+    <section className="section editorial"><h2>{t("Versões experimentais")}</h2><div><p>{t("Enquanto a distribuição oficial não está disponível, acompanhe as compilações experimentais e as instruções no repositório.")}</p><a className="text-link" href={installer}>{t("Ver compilações experimentais")} <ArrowUpRight size={16} /></a></div></section>
+  </>;
+}
+
 function Donations() {
   const { t } = useI18n();
   const methods = [
@@ -138,5 +174,5 @@ export default function App() {
     } catch {/* Theme remains usable when storage is unavailable. */}
   }, [dark]);
   const navigation = <>{pages.map(item => <a key={item.id} aria-current={page.id === item.id ? 'page' : undefined} href={`${base}${item.path}`}>{t(item.label)}</a>)}</>;
-  return <><a className="skip-link" href="#conteudo">{t("Pular para o conte\xFAdo")}</a><div className="site-shell"><header className="site-header"><a className="brand" href={base}><img src={`${base}icon.svg`} width="36" height="36" alt="" /><span>{t("DriveSync")}</span></a><nav className="desktop-nav" aria-label={t("Principal")}>{navigation}</nav><div className="header-actions"><LanguageSwitcher /><Button variant="ghost" size="icon" aria-label={t(dark ? 'Usar tema claro' : 'Usar tema escuro')} onClick={() => setDark(!dark)}>{dark ? <Sun /> : <Moon />}</Button><Sheet open={menuOpen} onOpenChange={setMenuOpen}><SheetTrigger className="mobile-menu" render={<Button variant="ghost" size="icon" aria-label={t("Abrir navega\xE7\xE3o")} />}><Menu /></SheetTrigger><SheetContent><SheetTitle>{t("DriveSync")}</SheetTitle><SheetDescription>{t("Cliente do Google Drive para Linux.")}</SheetDescription><nav className="mobile-nav" aria-label={t("Navega\xE7\xE3o m\xF3vel")}>{navigation}</nav></SheetContent></Sheet></div></header><main id="conteudo">{page.id === 'development' ? <Development /> : page.id === 'donations' ? <Donations /> : page.id === 'privacy' ? <Privacy /> : page.id === 'terms' ? <Terms /> : <Application />}</main><footer className="site-footer"><div><a className="footer-brand" href={base}>{t("DriveSync")}</a><p>{t("Cliente do Google Drive para Linux.")}<br />{t("Projeto independente, sem afilia\xE7\xE3o com o Google.")}</p></div><nav aria-label={t("Rodap\xE9")}><a href={`${base}privacidade/`}>{t("Privacidade")}</a><a href={`${base}termos/`}>{t("Termos de Serviço")}</a><a href={`${base}doacoes/`}>{t("Doa\xE7\xF5es")}</a><a href={repo}><Github size={15} /> {t("GitHub")}</a><a href={organization}>{t("Organização no GitHub")}</a></nav><span className="footer-note">{t("Em desenvolvimento. Com espa\xE7o para voc\xEA.")}</span></footer></div></>;
+  return <><a className="skip-link" href="#conteudo">{t("Pular para o conte\xFAdo")}</a><div className="site-shell"><header className="site-header"><a className="brand" href={base}><img src={`${base}icon.svg`} width="36" height="36" alt="" /><span>{t("DriveSync")}</span></a><nav className="desktop-nav" aria-label={t("Principal")}>{navigation}</nav><div className="header-actions"><LanguageSwitcher /><Button variant="ghost" size="icon" aria-label={t(dark ? 'Usar tema claro' : 'Usar tema escuro')} onClick={() => setDark(!dark)}>{dark ? <Sun /> : <Moon />}</Button><Sheet open={menuOpen} onOpenChange={setMenuOpen}><SheetTrigger className="mobile-menu" render={<Button variant="ghost" size="icon" aria-label={t("Abrir navega\xE7\xE3o")} />}><Menu /></SheetTrigger><SheetContent><SheetTitle>{t("DriveSync")}</SheetTitle><SheetDescription>{t("Cliente do Google Drive para Linux.")}</SheetDescription><nav className="mobile-nav" aria-label={t("Navega\xE7\xE3o m\xF3vel")}>{navigation}</nav></SheetContent></Sheet></div></header><main id="conteudo">{page.id === 'download' ? <Downloads /> : page.id === 'development' ? <Development /> : page.id === 'donations' ? <Donations /> : page.id === 'privacy' ? <Privacy /> : page.id === 'terms' ? <Terms /> : <Application />}</main><footer className="site-footer"><div><a className="footer-brand" href={base}>{t("DriveSync")}</a><p>{t("Cliente do Google Drive para Linux.")}<br />{t("Projeto independente, sem afilia\xE7\xE3o com o Google.")}</p></div><nav aria-label={t("Rodap\xE9")}><a href={`${base}download/`}>{t("Download")}</a><a href={`${base}privacidade/`}>{t("Privacidade")}</a><a href={`${base}termos/`}>{t("Termos de Serviço")}</a><a href={`${base}doacoes/`}>{t("Doa\xE7\xF5es")}</a><a href={repo}><Github size={15} /> {t("GitHub")}</a><a href={organization}>{t("Organização no GitHub")}</a></nav><span className="footer-note">{t("Em desenvolvimento. Com espa\xE7o para voc\xEA.")}</span></footer></div></>;
 }

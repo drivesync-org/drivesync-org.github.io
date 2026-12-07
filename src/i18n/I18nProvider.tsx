@@ -5,6 +5,7 @@ import { translations, type Locale, type TranslationKey } from './translations'
 
 const metadata = {
   app: ['DriveSync — Google Drive para Linux', 'Um cliente independente do Google Drive para Linux. Conheça o aplicativo, acompanhe o desenvolvimento e participe.'],
+  download: ['Download — DriveSync', 'Conheça as opções de instalação do DriveSync e suas integrações com o desktop Linux.'],
   development: ['Desenvolvimento — DriveSync', 'Acompanhe o estado do DriveSync, suas prioridades e o processo de desenvolvimento.'],
   donations: ['Doações — DriveSync', 'Conheça as formas de apoiar o desenvolvimento e a manutenção do DriveSync.'],
   privacy: ['Política de privacidade — DriveSync', 'Saiba como o site e o aplicativo DriveSync utilizam dados e permissões do Google.'],
@@ -23,7 +24,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [])
   useEffect(() => {
     const path = window.location.pathname.slice(import.meta.env.BASE_URL.length)
-    const key = path.startsWith('desenvolvimento/') ? 'development' : path.startsWith('doacoes/') ? 'donations' : path.startsWith('privacidade/') ? 'privacy' : path.startsWith('termos/') ? 'terms' : 'app'
+    const key = path.startsWith('download/') ? 'download' : path.startsWith('desenvolvimento/') ? 'development' : path.startsWith('doacoes/') ? 'donations' : path.startsWith('privacidade/') ? 'privacy' : path.startsWith('termos/') ? 'terms' : 'app'
     const [title, description] = metadata[key]
     document.documentElement.lang = locale
     document.title = t(title)

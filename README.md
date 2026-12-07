@@ -16,7 +16,7 @@ npm run preview
 ```
 
 Open the printed local URL at `/`. Vite builds the application,
-development, donations, privacy and terms pages as separate HTML entry points. Each URL
+download, development, donations, privacy and terms pages as separate HTML entry points. Each URL
 can be opened directly on GitHub Pages.
 
 ## Components and appearance
@@ -50,3 +50,7 @@ Run `npm test` for locale selection and translation coverage checks.
 ## Terms of service
 
 The bilingual terms of service are published at `/termos/` and reuse the existing language selector and translation dictionary. The site's legal text describes the current technical preview and links to the GPL-3.0-only license in the `main` branch.
+
+## Download page
+
+The `/download/` page defines official distribution destinations in `downloadUrls` in `src/App.tsx`. Keep each URL `null` until its channel is published; the corresponding button is disabled and labeled Coming soon. Experimental builds remain available separately via GitHub Actions.

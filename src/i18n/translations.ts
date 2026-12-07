@@ -264,6 +264,23 @@ export const english = {
   "Extensão GNOME Shell": "GNOME Shell extension",
   "Extensão Nautilus": "Nautilus extension",
   "Organização no GitHub": "GitHub organization",
+  "Download": "Download",
+  "Instale o DriveSync.": "Install DriveSync.",
+  "Escolha o aplicativo para Linux e as integrações opcionais para seu ambiente de trabalho.": "Choose the Linux application and optional integrations for your desktop environment.",
+  "Aplicativo principal · Linux": "Main application · Linux",
+  "A distribuição oficial será realizada pelo Flathub, no formato Flatpak.": "Official distribution will be through Flathub in Flatpak format.",
+  "Obter no Flathub": "Get it on Flathub",
+  "Em breve": "Coming soon",
+  "As extensões são opcionais e complementam o aplicativo principal.": "Extensions are optional and complement the main application.",
+  "Acompanhe o estado da sincronização diretamente no painel do GNOME.": "Monitor synchronization status directly from the GNOME panel.",
+  "Integração com o gerenciador de arquivos do GNOME, com indicadores e ações de sincronização.": "Integration with the GNOME file manager, including status indicators and synchronization actions.",
+  "Integração planejada com o gerenciador de arquivos do KDE Plasma.": "Planned integration with the KDE Plasma file manager.",
+  "Baixar extensão": "Download extension",
+  "Versões experimentais": "Experimental builds",
+  "Enquanto a distribuição oficial não está disponível, acompanhe as compilações experimentais e as instruções no repositório.": "While official distribution is unavailable, follow experimental builds and instructions in the repository.",
+  "Ver compilações experimentais": "View experimental builds",
+  "Download — DriveSync": "Download — DriveSync",
+  "Conheça as opções de instalação do DriveSync e suas integrações com o desktop Linux.": "Explore DriveSync installation options and Linux desktop integrations.",
 } as const
 
 export type TranslationKey = keyof typeof english
