@@ -35,11 +35,11 @@ https://drivesync-org.github.io/.
 
 ## Content
 
-Application claims should track the current `main` README and verified behavior.
+Application claims should track the current [application README](https://github.com/rafatosta/drivesync) and verified behavior. Desktop integrations are maintained in the [DriveSync organization](https://github.com/drivesync-org). Screenshots are illustrative and may show earlier interfaces.
 The application page includes a gallery of 28 screens grouped into first steps, accounts and navigation, transfers, and status messages. Visitors can select thumbnails, step through each group, switch between wide and compact captures when available, and enlarge the selected image. Screenshots use fictional accounts and simulated states from the application UI.
 Donation channels are configured on the donations page using the established links from ZapZap (GitHub Sponsors, Ko-fi, PayPal, Wise and Pix). Payments are handled externally. Update the privacy policy when data practices change.
 No analytics, contact form, tracking cookies or payment processing are included.
-Theme preference alone is saved in the browser's local storage.
+Theme and explicit language preferences are saved in the browser's local storage.
 
 ## Languages
 
