@@ -52,4 +52,4 @@ The bilingual terms of service are published at `/termos/` and reuse the existin
 
 ## Download page
 
-The `/download/` page links to experimental x86_64 Flatpak artifacts on GitHub Actions, published releases, the installation guide and the optional GNOME Shell and Nautilus repositories. Workflow downloads require GitHub sign-in and expire after 30 days. Do not advertise a stable release or Flathub availability before publication. Personal OAuth setup instructions track the application user guide.
+The `/download/` page prioritizes public GitHub Releases downloads, with experimental x86_64 Flatpak artifacts on GitHub Actions as a secondary option, and links to the installation guide and the optional GNOME Shell and Nautilus repositories. Workflow downloads require GitHub sign-in and expire after 30 days. Do not advertise a stable release or Flathub availability before publication. Personal OAuth setup instructions track the application user guide.
