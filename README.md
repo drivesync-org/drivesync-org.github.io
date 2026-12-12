@@ -35,8 +35,7 @@ https://drivesync-org.github.io/.
 
 ## Content
 
-Application claims should track the current [application README](https://github.com/rafatosta/drivesync) and verified behavior. Desktop integrations are maintained in the [DriveSync organization](https://github.com/drivesync-org). Screenshots are illustrative and may show earlier interfaces.
-The application page includes a gallery of 28 screens grouped into first steps, accounts and navigation, transfers, and status messages. Visitors can select thumbnails, step through each group, switch between wide and compact captures when available, and enlarge the selected image. Screenshots use fictional accounts and simulated states from the application UI.
+Application claims should track the current [application README](https://github.com/drivesync-org/drivesync) and verified behavior. Desktop integrations are maintained in the [DriveSync organization](https://github.com/drivesync-org). The gallery uses nine current application screenshots with fictional accounts and simulated states, including synchronization, history, conflicts and deletion confirmation. These captures do not validate live provider operations.
 Donation channels are configured on the donations page using the established links from ZapZap (GitHub Sponsors, Ko-fi, PayPal, Wise and Pix). Payments are handled externally. Update the privacy policy when data practices change.
 No analytics, contact form, tracking cookies or payment processing are included.
 Theme and explicit language preferences are saved in the browser's local storage.
@@ -53,4 +52,4 @@ The bilingual terms of service are published at `/termos/` and reuse the existin
 
 ## Download page
 
-The `/download/` page defines official distribution destinations in `downloadUrls` in `src/App.tsx`. Keep each URL `null` until its channel is published; the corresponding button is disabled and labeled Coming soon. Experimental builds remain available separately via GitHub Actions.
+The `/download/` page links to experimental x86_64 Flatpak artifacts on GitHub Actions, published releases, the installation guide and the optional GNOME Shell and Nautilus repositories. Workflow downloads require GitHub sign-in and expire after 30 days. Do not advertise a stable release or Flathub availability before publication. Personal OAuth setup instructions track the application user guide.
