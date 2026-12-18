@@ -474,6 +474,23 @@ export const english = {
   "Índice da documentação": "Documentation index",
   "Reproduzir carrossel": "Play carousel",
   "Pausar carrossel": "Pause carousel",
+  "API pública D-Bus": "Public D-Bus API",
+  "A comunicação ocorre no barramento de sessão do usuário, sem servidor HTTP ou acesso ao banco de dados interno.": "Communication takes place on the user session bus, without an HTTP server or access to the internal database.",
+  "Interfaces disponíveis": "Available interfaces",
+  "Indicadores e cards traduzidos, prontos para exibição.": "Translated indicators and cards ready to display.",
+  "Estado global e por conta, somente leitura.": "Read-only global and per-account status.",
+  "Pastas sincronizadas, estados de arquivos e ações de navegação.": "Synchronized folders, file states and navigation actions.",
+  "Gerenciamento de contas, sincronização, conflitos e exclusões recuperáveis.": "Manage accounts, synchronization, conflicts and recoverable deletions.",
+  "Exemplo: consultar os indicadores": "Example: read indicators",
+  "Com o DriveSync em execução, consulte a propriedade Presentation para obter os cards e o ícone global.": "With DriveSync running, read the Presentation property to obtain cards and the global icon.",
+  "Exemplo: listar contas": "Example: list accounts",
+  "Engine1 recebe argumentos JSON e retorna JSON dentro de uma resposta D-Bus. Esta chamada pode iniciar o serviço.": "Engine1 receives JSON arguments and returns JSON inside a D-Bus reply. This call can start the service.",
+  "Atualizações por eventos": "Event-driven updates",
+  "Leia o estado inicial e acompanhe PropertiesChanged, FileStatesChanged ou ViewChanged, conforme a interface. Observe NameOwnerChanged para limpar o estado quando o serviço encerrar. Não faça consultas periódicas desnecessárias.": "Read initial state and listen for PropertiesChanged, FileStatesChanged or ViewChanged, depending on the interface. Watch NameOwnerChanged to clear state when the service exits. Avoid unnecessary polling.",
+  "Limites e segurança": "Limits and security",
+  "As interfaces de estado respeitam a preferência de compartilhamento de detalhes. Engine1 tem controle amplo e não é filtrada por essa preferência. O barramento de sessão não autentica individualmente os clientes.": "Status interfaces respect the detail-sharing preference. Engine1 has broad control and is not filtered by that preference. The session bus does not authenticate individual clients.",
+  "A API não fornece senhas, tokens OAuth ou segredos de cliente, nem permite exclusões permanentes. Configurações feitas apenas pela API de sincronização não persistem após o encerramento do serviço.": "The API does not expose passwords, OAuth tokens or client secrets, or allow permanent deletion. Settings made only through the synchronization API do not persist after the service exits.",
+  "Clientes Flatpak precisam de permissão talk-name para os nomes D-Bus utilizados. As interfaces de estado não iniciam o serviço.": "Flatpak clients need talk-name permission for the D-Bus names they use. Status interfaces do not activate the service.",
 } as const
 
 export type TranslationKey = keyof typeof english

@@ -1,3 +1,4 @@
+import { ApiOverview } from '@/components/api-overview';
 import { DistributionChannel } from '@/components/distribution-channel';
 import { PageHeading, EditorialSection, PolicySection, SectionHeading, CardGrid } from '@/components/page-layout';
 import { CompactCard } from '@/components/compact-card';
@@ -96,7 +97,7 @@ function Development() {
  <EditorialSection title={t("Sobre o projeto")}><p>{t("O DriveSync utiliza Rust, GTK4 e Libadwaita. O mecanismo de sincronização é separado da interface gráfica e organiza a comunicação com os provedores, a detecção de alterações e as operações sobre arquivos. O Flatpak define o ambiente de desenvolvimento e distribuição.")}</p><RepositoryLink /></EditorialSection>
  <EditorialSection title={t("Como contribuir")}><p>{t("Contribuições de código, testes, traduções, documentação e integrações são bem-vindas. Discuta mudanças significativas em uma issue antes de implementar. Mantenha as alterações focadas e descreva os testes e limitações no pull request.")}</p><a className="text-link" href={repo+"/blob/main/CONTRIBUTING.md"}>{t("Diretrizes de contribuição")} <ArrowUpRight size={16}/></a></EditorialSection>
  <EditorialSection title={t("Inteligência artificial no desenvolvimento")}><p>{t("Contribuições assistidas por IA são aceitas. O colaborador deve compreender, revisar e validar o código, respeitar a arquitetura e os contratos do projeto e preservar a segurança dos dados. Informe os testes realizados e as limitações conhecidas.")}</p><a className="text-link" href={repo+"/blob/main/AGENTS.md"}>{t("Instruções para agentes de IA")} <ArrowUpRight size={16}/></a></EditorialSection>
- <EditorialSection title={t("Desenvolva integrações")}><p>{t("A API pública D-Bus permite criar indicadores, extensões de gerenciadores de arquivos e aplicações independentes para monitorar ou gerenciar a sincronização, sem modificar o núcleo do DriveSync.")}</p><a className="text-link" href={repo+"/blob/main/docs/DBUS_API.md"}>{t("Consultar documentação da API")} <ArrowUpRight size={16}/></a></EditorialSection>
+ <ApiOverview />
  <section className="section"><h2>{t("Documentação técnica")}</h2><CardGrid columns={2}>
  <DistributionChannel name={t("Guia de desenvolvimento")} url={repo+"/blob/main/docs/DEVELOPMENT.md"}/>
 <DistributionChannel name={t("Diretrizes de contribuição")} url={repo+"/blob/main/CONTRIBUTING.md"}/>
