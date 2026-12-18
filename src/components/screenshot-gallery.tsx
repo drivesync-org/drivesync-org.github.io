@@ -44,7 +44,7 @@ export function ScreenshotGallery() {
     <div className="gallery-selection"><h3 aria-live="polite">{t(capture.title)}</h3><div><Button size="icon-sm" variant="outline" disabled={captureIndex === 0} aria-label={t("Captura anterior")} onClick={() => setCaptureIndex(index => index - 1)}><ArrowLeft /></Button><Button size="icon-sm" variant="outline" disabled={captureIndex === group.items.length - 1} aria-label={t("Pr\xF3xima captura")} onClick={() => setCaptureIndex(index => index + 1)}><ArrowRight /></Button></div></div>
     <div className="gallery-thumbnails" role="group" aria-label={t("Capturas de {group}", {
       group: t(group.title)
-    })}>{group.items.map((item: Capture, index) => <button type="button" key={item.title} className="gallery-thumbnail" aria-pressed={captureIndex === index} onClick={() => setCaptureIndex(index)}><img src={`https://raw.githubusercontent.com/drivesync-org/drivesync/main/data/screenshots/${locale === 'pt-BR' ? 'pt_BR' : 'en_US'}/${item.wide ?? item.compact}`} alt="" loading="lazy" /><span>{t(item.title)}</span></button>)}</div>
+    })}>{group.items.map((item: Capture, index) => <button type="button" key={item.title} className="gallery-thumbnail" aria-pressed={captureIndex === index} onClick={() => setCaptureIndex(index)}><img src={`${import.meta.env.BASE_URL}screenshots/${locale === 'pt-BR' ? 'pt_BR' : 'en_US'}/${item.wide ?? item.compact}`} alt="" loading="lazy" /><span>{t(item.title)}</span></button>)}</div>
     <p className="gallery-note">{t("Capturas da Alpha com contas fictícias e estados simulados. Demonstram a interface, sem representar operações reais no Google Drive.")}</p>
   </section>;
 }
