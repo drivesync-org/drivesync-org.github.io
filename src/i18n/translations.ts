@@ -531,6 +531,23 @@ export const english = {
   "Produtor-consumidor, filas limitadas e escalonamento concorrente.": "Producer-consumer, bounded queues and concurrent scheduling.",
   "Fonte no repositório": "Repository source",
   "Consultar publicação": "Read publication",
+  "Artigos científicos": "Scientific papers",
+  "Documentação técnica e especificações": "Technical documentation and specifications",
+  "Índice de algoritmos no código": "Algorithm index in source",
+  "Referência citada no código: Unison": "Reference cited in source: Unison",
+  "Reconciliação de três estados entre réplicas e baseline.": "Three-state reconciliation between replicas and baseline.",
+  "Validação de invariantes de árvores; não implementa o CRDT do artigo.": "Tree invariant validation; does not implement the paper's CRDT.",
+  "Revisões lógicas por fonte, sem relógio vetorial causal.": "Source-local logical revisions, not a causal vector clock.",
+  "Ordenação topológica e detecção de ciclos nos planos.": "Topological ordering and cycle detection in plans.",
+  "Reserva atômica hierárquica de recursos.": "Hierarchical atomic resource reservation.",
+  "Validação otimista e checkpoints duráveis, sem transação distribuída.": "Optimistic validation and durable checkpoints, not a distributed transaction.",
+  "Registro de intenções, checkpoints e recuperação de efeitos incertos.": "Intent logging, checkpoints and recovery of uncertain effects.",
+  "Escritas condicionais com If-Match.": "Conditional writes with If-Match.",
+  "Gerenciamento de memória residente e arenas do alocador.": "Resident memory and allocator arena management.",
+  "Grade de referência dos ícones.": "Icon reference grid.",
+  "Consulta de estado da extensão.": "Extension status queries.",
+  "Interfaces de extensão do gerenciador de arquivos.": "File manager extension interfaces.",
+  "Distinção entre formatos de referência nativos do Google e DriveSync.": "Distinguishes Google native reference formats from DriveSync formats.",
 } as const
 
 export type TranslationKey = keyof typeof english
