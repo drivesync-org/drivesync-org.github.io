@@ -441,6 +441,11 @@ export const english = {
   "Código aberto · Linux": "Open source · Linux",
   "sempre com você.": "always with you.",
   "Sincronize seus arquivos entre a nuvem e seu computador, com múltiplas contas e controle sobre o armazenamento local.": "Sync your files between the cloud and your computer, with multiple accounts and control over local storage.",
+  "Revise conflitos e confirme exclusões recuperáveis conforme as permissões, configurações e verificações de segurança.": "Review conflicts and confirm recoverable deletions according to permissions, settings and safety checks.",
+  "Posso conectar uma conta institucional?": "Can I connect an organizational account?",
+  "Contas institucionais podem ter restrições adicionais. Cada conta requer credenciais OAuth pessoais.": "Organizational accounts may have additional restrictions. Each account requires personal OAuth credentials.",
+  "Não. Mantenha backups independentes e teste inicialmente com arquivos que possa recriar.": "No. Keep independent backups and initially test with files you can recreate.",
+  "Configure suas credenciais OAuth pessoais e autorize o acesso. Cada conta requer suas próprias credenciais.": "Configure your personal OAuth credentials and authorize access. Each account requires its own credentials.",
 } as const
 
 export type TranslationKey = keyof typeof english
