@@ -1,3 +1,4 @@
+import { ArchitectureOverview } from '@/components/architecture-overview';
 import { ApiOverview } from '@/components/api-overview';
 import { DistributionChannel } from '@/components/distribution-channel';
 import { PageHeading, EditorialSection, PolicySection, SectionHeading, CardGrid } from '@/components/page-layout';
@@ -94,7 +95,7 @@ function Development() {
  const {t}=useI18n();
  return <>
  <PageHeading eyebrow={t("Desenvolvedores")} title={t("Contribua com o DriveSync")}>{t("Conheça a organização do projeto e participe do desenvolvimento de um software livre de sincronização de arquivos.")}</PageHeading>
- <EditorialSection title={t("Sobre o projeto")}><p>{t("O DriveSync utiliza Rust, GTK4 e Libadwaita. O mecanismo de sincronização é separado da interface gráfica e organiza a comunicação com os provedores, a detecção de alterações e as operações sobre arquivos. O Flatpak define o ambiente de desenvolvimento e distribuição.")}</p><RepositoryLink /></EditorialSection>
+ <ArchitectureOverview />
  <EditorialSection title={t("Como contribuir")}><p>{t("Contribuições de código, testes, traduções, documentação e integrações são bem-vindas. Discuta mudanças significativas em uma issue antes de implementar. Mantenha as alterações focadas e descreva os testes e limitações no pull request.")}</p><a className="text-link" href={repo+"/blob/main/CONTRIBUTING.md"}>{t("Diretrizes de contribuição")} <ArrowUpRight size={16}/></a></EditorialSection>
  <EditorialSection title={t("Inteligência artificial no desenvolvimento")}><p>{t("Contribuições assistidas por IA são aceitas. O colaborador deve compreender, revisar e validar o código, respeitar a arquitetura e os contratos do projeto e preservar a segurança dos dados. Informe os testes realizados e as limitações conhecidas.")}</p><a className="text-link" href={repo+"/blob/main/AGENTS.md"}>{t("Instruções para agentes de IA")} <ArrowUpRight size={16}/></a></EditorialSection>
  <ApiOverview />
