@@ -84,3 +84,5 @@ a { text-decoration:none; } p { line-height:1.75; } h1,h2,h3,p,figure { margin:0
 
 /* Provider and desktop brand marks */
 .brand-icon{display:block;width:48px;height:48px;object-fit:contain;flex-shrink:0}.dark .gnome-icon{filter:invert(1)}.provider-grid .download-card{align-items:center;text-align:center}.provider-grid .brand-icon{width:56px;height:56px}
+
+.provider-status{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--muted);color:var(--foreground);font-size:12px;font-weight:600}.provider-status.upcoming{background:var(--accent);color:var(--accent-foreground)}.upcoming-card{border-style:dashed}.upcoming-card p{margin-bottom:0!important}.provider-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:540px){.provider-grid{grid-template-columns:1fr}}

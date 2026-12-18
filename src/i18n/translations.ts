@@ -429,6 +429,12 @@ export const english = {
   "Informações legais": "Legal information",
   "Ambientes desktop": "Desktop environments",
   "Gerenciadores de arquivos": "File managers",
+  "Próxima integração": "Next integration",
+  "Aberto à colaboração da comunidade": "Open to community contributions",
+  "Em planejamento": "Planned",
+  "Colaborar no GitHub": "Contribute on GitHub",
+  "Suportado": "Supported",
+  "Provedores de armazenamento": "Storage providers",
 } as const
 
 export type TranslationKey = keyof typeof english
