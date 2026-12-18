@@ -491,6 +491,17 @@ export const english = {
   "As interfaces de estado respeitam a preferência de compartilhamento de detalhes. Engine1 tem controle amplo e não é filtrada por essa preferência. O barramento de sessão não autentica individualmente os clientes.": "Status interfaces respect the detail-sharing preference. Engine1 has broad control and is not filtered by that preference. The session bus does not authenticate individual clients.",
   "A API não fornece senhas, tokens OAuth ou segredos de cliente, nem permite exclusões permanentes. Configurações feitas apenas pela API de sincronização não persistem após o encerramento do serviço.": "The API does not expose passwords, OAuth tokens or client secrets, or allow permanent deletion. Settings made only through the synchronization API do not persist after the service exits.",
   "Clientes Flatpak precisam de permissão talk-name para os nomes D-Bus utilizados. As interfaces de estado não iniciam o serviço.": "Flatpak clients need talk-name permission for the D-Bus names they use. Status interfaces do not activate the service.",
+  "Contrato da API": "API contract",
+  "Em vez de URLs HTTP, cada chamada D-Bus identifica um serviço, um caminho de objeto, uma interface e um método ou propriedade.": "Instead of HTTP URLs, each D-Bus call identifies a service, an object path, an interface and a method or property.",
+  "Serviço": "Service",
+  "Caminho do objeto": "Object path",
+  "Interface": "Interface",
+  "Método": "Method",
+  "Argumentos (JSON)": "Arguments (JSON)",
+  "Retorno (JSON decodificado)": "Response (decoded JSON)",
+  "Exemplo de sucesso sem contas cadastradas. No transporte D-Bus, argumentos e retorno são strings (s).": "Example of a successful response with no registered accounts. On the D-Bus wire, arguments and response are strings (s).",
+  "Testar no terminal": "Test in the terminal",
+  "As interfaces de estado usam tipos nativos D-Bus, não JSON: Presentation e Snapshot retornam a{sv}; GetSyncRoots retorna (t, as).": "Status interfaces use native D-Bus types, not JSON: Presentation and Snapshot return a{sv}; GetSyncRoots returns (t, as).",
 } as const
 
 export type TranslationKey = keyof typeof english
