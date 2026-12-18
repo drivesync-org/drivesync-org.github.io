@@ -4,7 +4,7 @@ import { detectLocale, STORAGE_KEY } from './locale'
 import { translations, type Locale, type TranslationKey } from './translations'
 
 const metadata = {
-  app: ['DriveSync — Google Drive para Linux', 'Um cliente independente do Google Drive para Linux. Conheça o aplicativo, acompanhe o desenvolvimento e participe.'],
+  app: ['DriveSync — Sincronização de arquivos na nuvem para Linux', 'Cliente independente de sincronização de arquivos na nuvem para Linux. Atualmente, suporta Google Drive.'],
   download: ['Download — DriveSync', 'Conheça as opções de instalação do DriveSync e suas integrações com o desktop Linux.'],
   development: ['Desenvolvimento — DriveSync', 'Acompanhe o estado do DriveSync, suas prioridades e o processo de desenvolvimento.'],
   donations: ['Doações — DriveSync', 'Conheça as formas de apoiar o desenvolvimento e a manutenção do DriveSync.'],
