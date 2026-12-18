@@ -9,11 +9,12 @@ interface Capture {
   wide?: string;
   compact?: string;
 }
-const groups = [{ title: 'DriveSync Alpha', items: [
+const groups = [{ title: 'Painel e contas', items: [
 { title: "Contas sincronizadas", description: "Contas sincronizadas", wide: "01-dashboard-synchronized.png" },
 { title: "Sincronização em andamento", description: "Sincronização em andamento", wide: "02-dashboard-syncing.png" },
 { title: "Detalhes da conta", description: "Detalhes da conta", wide: "03-account-details.png" },
-{ title: "Histórico de operações", description: "Histórico de operações", wide: "04-operation-history.png" },
+{ title: "Histórico de operações", description: "Histórico de operações", wide: "04-operation-history.png" }
+ ] }, { title: "Conflitos e segurança", items: [
 { title: "Conflitos para revisar", description: "Conflitos para revisar", wide: "05-conflict-list.png" },
 { title: "Resolver um conflito", description: "Resolver um conflito", wide: "06-conflict-resolution.png" },
 { title: "Nomes duplicados", description: "Nomes duplicados", wide: "07-duplicate-names.png" },
@@ -35,7 +36,7 @@ export function ScreenshotGallery() {
   const selectedFormat = capture[format] ? format : capture.wide ? 'wide' : 'compact';
   const src = capture[selectedFormat]!;
   return <section className="section gallery" id="galeria" aria-labelledby="gallery-title">
-    <div className="section-heading horizontal"><div><p className="eyebrow">{t("Conhe\xE7a as telas")}</p><h2 id="gallery-title">{t("O aplicativo, de perto.")}</h2></div><p>{t("Da primeira conex\xE3o")}<br />{t("aos detalhes da sincroniza\xE7\xE3o.")}</p></div>
+    <div className="section-heading horizontal"><div><p className="eyebrow">{t("Conhe\xE7a as telas")}</p><h2 id="gallery-title">{t("O aplicativo, de perto.")}</h2></div><p>{t("Acompanhe contas, operações e situações que exigem atenção.")}</p></div>
     <div className="gallery-categories" role="group" aria-label={t("Assunto das capturas")}>{groups.map((item, index) => <Button key={item.title} variant={groupIndex === index ? 'secondary' : 'ghost'} aria-pressed={groupIndex === index} onClick={() => {
         setGroupIndex(index);
         setCaptureIndex(0);
