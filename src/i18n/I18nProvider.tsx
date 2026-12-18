@@ -7,7 +7,9 @@ const metadata = {
   app: ['DriveSync — Sincronização de arquivos na nuvem para Linux', 'Cliente independente de sincronização de arquivos na nuvem para Linux. Atualmente, suporta Google Drive.'],
   'getting-started': ['Primeiros passos — DriveSync', 'Da instalação à primeira sincronização: configure o DriveSync passo a passo.'],
   download: ['Download — DriveSync', 'Conheça as opções de instalação do DriveSync e suas integrações com o desktop Linux.'],
-  development: ['Desenvolvimento — DriveSync', 'Acompanhe o estado do DriveSync, suas prioridades e o processo de desenvolvimento.'],
+  integrations: ['Integrações — DriveSync', 'Conheça as integrações do DriveSync com o desktop.'],
+  references: ['Referências — DriveSync', 'Referências técnicas e bibliográficas do DriveSync.'],
+  development: ['Desenvolvedores — DriveSync', 'Conheça o projeto DriveSync, contribua com código e desenvolva integrações.'],
   donations: ['Doações — DriveSync', 'Conheça as formas de apoiar o desenvolvimento e a manutenção do DriveSync.'],
   privacy: ['Política de privacidade — DriveSync', 'Saiba como o site e o aplicativo DriveSync utilizam dados e permissões do Google.'],
   terms: ['Termos de Serviço — DriveSync', 'Leia as condições de uso, limitações e licença de código aberto do DriveSync.'],
@@ -25,7 +27,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [])
   useEffect(() => {
     const path = window.location.pathname.slice(import.meta.env.BASE_URL.length)
-    const key = path.startsWith('primeiros-passos/') ? 'getting-started' : path.startsWith('download/') ? 'download' : path.startsWith('desenvolvimento/') ? 'development' : path.startsWith('doacoes/') ? 'donations' : path.startsWith('privacidade/') ? 'privacy' : path.startsWith('termos/') ? 'terms' : 'app'
+    const key = path.startsWith('primeiros-passos/') ? 'getting-started' : path.startsWith('download/') ? 'download' : path.startsWith('integracoes/') ? 'integrations' : path.startsWith('referencias/') ? 'references' : path.startsWith('desenvolvimento/') ? 'development' : path.startsWith('doacoes/') ? 'donations' : path.startsWith('privacidade/') ? 'privacy' : path.startsWith('termos/') ? 'terms' : 'app'
     const [title, description] = metadata[key]
     document.documentElement.lang = locale
     document.title = t(title)

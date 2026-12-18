@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import ts from 'typescript'
 
 async function loadModule(path) {
@@ -27,7 +27,7 @@ test('automatic detection still works when storage is blocked', () => {
 test('both dictionaries cover every static message and gallery caption', () => {
   assert.deepEqual(Object.keys(translations.en), Object.keys(translations['pt-BR']))
   const keys = new Set()
-  const files = ['../src/App.tsx', '../src/components/screenshot.tsx', '../src/components/screenshot-gallery.tsx', '../src/i18n/I18nProvider.tsx']
+  const files = readdirSync(new URL('../src/', import.meta.url), {recursive:true}).filter(file => file.endsWith('.tsx')).map(file => '../src/'+file)
   for (const file of files) {
     const source = ts.createSourceFile(file, readFileSync(new URL(file, import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
     function visit(node) {
@@ -35,12 +35,19 @@ test('both dictionaries cover every static message and gallery caption', () => {
         if (node.expression.text === 't' && ts.isStringLiteral(node.arguments[0])) keys.add(node.arguments[0].text)
         if (['full', 'detail'].includes(node.expression.text)) node.arguments.slice(1).forEach(value => { if (ts.isStringLiteral(value)) keys.add(value.text) })
       }
-      if (ts.isPropertyAssignment(node) && ['label', 'title', 'description'].includes(node.name.getText(source)) && ts.isStringLiteral(node.initializer)) keys.add(node.initializer.text)
-      if (ts.isArrayLiteralExpression(node) && node.elements.length === 2 && node.elements.every(ts.isStringLiteral)) node.elements.forEach(value => keys.add(value.text))
+      if (ts.isPropertyAssignment(node) && ['../src/App.tsx','../src/components/screenshot-gallery.tsx'].includes(file) && ['label', 'title', 'description'].includes(node.name.getText(source)) && ts.isStringLiteral(node.initializer)) keys.add(node.initializer.text)
+      if (ts.isArrayLiteralExpression(node) && ['../src/App.tsx','../src/i18n/I18nProvider.tsx'].includes(file) && node.elements.length === 2 && node.elements.every(ts.isStringLiteral)) node.elements.forEach(value => keys.add(value.text))
       ts.forEachChild(node, visit)
     }
     visit(source)
   }
+  const literals = new Set()
+  for (const file of files) {
+    const source = ts.createSourceFile(file, readFileSync(new URL(file, import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+    function collect(node) { if (ts.isStringLiteral(node)) literals.add(node.text); ts.forEachChild(node, collect) }
+    collect(source)
+  }
+  for (const key of Object.keys(translations.en)) assert.ok(literals.has(key), 'Unused translation: '+key)
   for (const key of keys) {
     assert.ok(translations.en[key], `Missing English translation: ${key}`)
     assert.ok(translations['pt-BR'][key], `Missing Portuguese translation: ${key}`)
