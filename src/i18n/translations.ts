@@ -314,6 +314,11 @@ export const english = {
   "Confirmar exclusões": "Confirm deletions",
   "DriveSync Alpha": "DriveSync Alpha",
 "Capturas da Alpha com contas fictícias e estados simulados. Demonstram a interface, sem representar operações reais no Google Drive.": "Alpha screenshots with fictional accounts and simulated states. They demonstrate the interface without representing real Google Drive operations.",
+  "Ainda não há uma versão estável anunciada. Consulte o GitHub Releases para versões publicadas e o GitHub Actions para compilações experimentais. O DriveSync ainda não está disponível no Flathub.": "No stable release has been announced. Check GitHub Releases for published versions and GitHub Actions for experimental builds. DriveSync is not yet available on Flathub.",
+  "A Alpha permite conectar múltiplas contas, escolher sincronização bidirecional, somente download ou somente upload, usar arquivos sob demanda e acompanhar operações por conta ou no painel global.": "The Alpha supports multiple accounts, two-way, download-only or upload-only synchronization, on-demand files and operation monitoring per account or in the global dashboard.",
+  "A Alpha requer credenciais OAuth pessoais para cada conta. Consulte o GitHub Releases e o GitHub Actions para obter compilações Flatpak para Linux x86_64. Contas institucionais podem ter restrições adicionais.": "The Alpha requires personal OAuth credentials for each account. Check GitHub Releases and GitHub Actions for x86_64 Linux Flatpak builds. Institutional accounts may face additional restrictions.",
+  "Modos de sincronização": "Synchronization modes",
+  "Consultar versões no GitHub Releases": "View versions on GitHub Releases",
 } as const
 
 export type TranslationKey = keyof typeof english
