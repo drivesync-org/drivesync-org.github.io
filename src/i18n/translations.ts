@@ -391,6 +391,23 @@ export const english = {
   "O acesso ao Google Drive requer credenciais OAuth pessoais e acesso à API. Você é responsável pelo projeto Google, suas credenciais e eventuais limites de uso. Extensões opcionais têm instruções e licenças nos respectivos repositórios.": "Google Drive access requires personal OAuth credentials and API access. You are responsible for your Google project, credentials and usage limits. Optional extensions have instructions and licenses in their repositories.",
   "O aplicativo é oferecido sem promessa de disponibilidade contínua, funcionamento sem erros ou compatibilidade com todas as contas e ambientes Linux. Na extensão permitida pela legislação aplicável, o software é fornecido sem garantias adicionais. Nada nestes termos afasta direitos ou responsabilidades que não possam ser excluídos por lei.": "The application is provided without a promise of uninterrupted availability, error-free operation or compatibility with all accounts and Linux environments. To the extent permitted by applicable law, the software is provided without additional warranties. Nothing in these terms excludes rights or liabilities that cannot lawfully be excluded.",
   "Capturas com contas fictícias e estados simulados. Demonstram a interface, sem representar operações reais no Google Drive.": "Screenshots with fictional accounts and simulated states. They demonstrate the interface without representing real Google Drive operations.",
+  "Da instalação à primeira sincronização: configure o DriveSync passo a passo.": "From installation to your first sync: set up DriveSync step by step.",
+  "Primeiros passos — DriveSync": "Getting started — DriveSync",
+  "Verifique a API antes de avançar. Se a conta institucional bloquear o acesso, consulte o administrador.": "Verify the API before continuing. If an institutional account blocks access, contact your administrator.",
+  "Configure o DriveSync.": "Set up DriveSync.",
+  "Baixe o pacote Flatpak para Linux x86_64 na página de download. Confira o checksum e siga o guia de instalação. Abra o DriveSync pelo menu de aplicativos.": "Download the x86_64 Linux Flatpak from the download page. Verify its checksum and follow the installation guide. Launch DriveSync from your application menu.",
+  "Ir para downloads": "Go to downloads",
+  "Escolha uma pasta remota e uma pasta local para cada conta. A pasta sugerida ~/DriveSync/<conta> permite detecção imediata de alterações locais. Outras pastas usam o portal de documentos e verificações periódicas, salvo quando há acesso direto concedido.": "Choose one remote and one local folder per account. The suggested ~/DriveSync/<account> folder supports immediate local change detection. Other folders use the document portal and periodic checks unless direct access is granted.",
+  "Saiba mais sobre acesso às pastas": "Learn more about folder access",
+  "Seleção de pastas": "Folder selection",
+  "Escolha sincronização bidirecional, somente download ou somente upload. Ative arquivos sob demanda se quiser economizar espaço. Revise as preferências de exclusão e confirmação antes de iniciar.": "Choose two-way, download-only or upload-only synchronization. Enable on-demand files to save space. Review deletion and confirmation preferences before starting.",
+  "Conclua a configuração e acompanhe o painel até que a conta esteja sincronizada. Revise eventuais conflitos e mantenha backups independentes.": "Complete setup and monitor the dashboard until the account is synchronized. Review any conflicts and keep independent backups.",
+  "Exemplo do painel após a sincronização.": "Example dashboard after synchronization.",
+  "Configuração da sincronização": "Synchronization setup",
+  "As extensões são opcionais. No GNOME, instale a extensão GNOME Shell para acompanhar as contas e a integração Nautilus para visualizar estados dos arquivos. Ative Compartilhar detalhes de sincronização nas preferências quando necessário.": "Extensions are optional. On GNOME, install the GNOME Shell extension to monitor accounts and the Nautilus integration to view file states. Enable Share Synchronization Details in preferences when needed.",
+  "Integração com o desktop": "Desktop integration",
+  "Após instalar, siga o guia de configuração para conectar sua conta e iniciar a sincronização.": "After installing, follow the setup guide to connect your account and start synchronization.",
+  "Configurar o DriveSync": "Set up DriveSync",
 } as const
 
 export type TranslationKey = keyof typeof english
