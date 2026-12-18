@@ -319,6 +319,16 @@ export const english = {
   "A Alpha requer credenciais OAuth pessoais para cada conta. Consulte o GitHub Releases e o GitHub Actions para obter compilações Flatpak para Linux x86_64. Contas institucionais podem ter restrições adicionais.": "The Alpha requires personal OAuth credentials for each account. Check GitHub Releases and GitHub Actions for x86_64 Linux Flatpak builds. Institutional accounts may face additional restrictions.",
   "Modos de sincronização": "Synchronization modes",
   "Consultar versões no GitHub Releases": "View versions on GitHub Releases",
+  "Sincronização de arquivos do Google Drive, com múltiplas contas e controle sobre o que fica no seu computador.": "Google Drive file synchronization, with multiple accounts and control over what stays on your computer.",
+  "Arquivos sob demanda": "On-demand files",
+  "Economize espaço mantendo arquivos somente no Drive e baixando-os quando precisar. Abra documentos Google Workspace no navegador.": "Save space by keeping files only in Drive and downloading them when needed. Open Google Workspace documents in your browser.",
+  "Escolha sincronização bidirecional, somente download ou somente upload.": "Choose two-way, download-only or upload-only synchronization.",
+  "Conflitos e exclusões": "Conflicts and deletions",
+  "Revise conflitos e acompanhe exclusões recuperáveis conforme as configurações e verificações de segurança.": "Review conflicts and monitor recoverable deletions subject to settings and safety checks.",
+  "Conhecer as integrações": "Explore integrations",
+  "Painel e contas": "Dashboard and accounts",
+  "Conflitos e segurança": "Conflicts and safety",
+  "Acompanhe contas, operações e situações que exigem atenção.": "Monitor accounts, operations and situations that need attention.",
 } as const
 
 export type TranslationKey = keyof typeof english
