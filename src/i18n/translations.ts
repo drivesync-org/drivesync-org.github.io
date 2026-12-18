@@ -446,6 +446,15 @@ export const english = {
   "Contas institucionais podem ter restrições adicionais. Cada conta requer credenciais OAuth pessoais.": "Organizational accounts may have additional restrictions. Each account requires personal OAuth credentials.",
   "Não. Mantenha backups independentes e teste inicialmente com arquivos que possa recriar.": "No. Keep independent backups and initially test with files you can recreate.",
   "Configure suas credenciais OAuth pessoais e autorize o acesso. Cada conta requer suas próprias credenciais.": "Configure your personal OAuth credentials and authorize access. Each account requires its own credentials.",
+  "Aplicativo principal": "Main application",
+  "Pacotes publicados e notas das versões": "Published packages and release notes",
+  "Flathub — Estável": "Flathub — Stable",
+  "Canal estável do Flathub": "Flathub stable channel",
+  "Canal beta do Flathub": "Flathub beta channel",
+  "Artefatos de desenvolvimento": "Development artifacts",
+  "Pacotes RPM e checksums": "RPM packages and checksums",
+  "Repositório de pacotes para Fedora": "Package repository for Fedora",
+  "Abra o GitHub Releases e baixe o Flatpak e seu checksum da versão desejada, quando publicada. O download é público e não exige conta no GitHub. Confira o checksum antes de instalar.": "Open GitHub Releases and download the Flatpak and checksum for the desired version when published. Downloads are public and do not require a GitHub account. Verify the checksum before installing.",
 } as const
 
 export type TranslationKey = keyof typeof english

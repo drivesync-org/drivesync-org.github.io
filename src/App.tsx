@@ -1,3 +1,4 @@
+import { DistributionChannel } from '@/components/distribution-channel';
 import { PageHeading, EditorialSection, PolicySection, SectionHeading, CardGrid } from '@/components/page-layout';
 import { CompactCard } from '@/components/compact-card';
 import { useI18n } from '@/i18n/useI18n';
@@ -80,8 +81,8 @@ function Application() {
 function DesktopIntegrationGrid({download = false}: {download?: boolean}) {
  const {t}=useI18n();
  return <CardGrid>
- <CompactCard title={t("Extensão GNOME Shell")} subtitle={t("Ambientes desktop")} icon={<img className="dark:invert" src={base+"icons/gnome.svg"} alt="" width="48" height="48"/>} description={t("Acompanhe o estado global e de cada conta nas configurações rápidas do GNOME.")}>{download && <DownloadAction url={downloadUrls.gnomeShell} label={t("Ver extensão e instalação")}/>}</CompactCard>
- <CompactCard title="Nautilus" subtitle={t("Gerenciadores de arquivos")} icon={<img className="object-contain" src={base+"icons/nautilus.svg"} alt="" width="48" height="48"/>} description={t("Visualize estados de sincronização e disponibilidade dos arquivos e acesse o DriveSync pelo Nautilus.")}>{download && <DownloadAction url={downloadUrls.nautilus} label={t("Ver extensão e instalação")}/>}</CompactCard>
+ <CompactCard title={t("Extensão GNOME Shell")} subtitle={t("Ambientes desktop")} icon={<img className="dark:invert" src={base+"icons/gnome.svg"} alt="" width="48" height="48"/>} description={t("Acompanhe o estado global e de cada conta nas configurações rápidas do GNOME.")}>{download && <ExtensionChannels repository="gnome-shell"/>}</CompactCard>
+ <CompactCard title="Nautilus" subtitle={t("Gerenciadores de arquivos")} icon={<img className="object-contain" src={base+"icons/nautilus.svg"} alt="" width="48" height="48"/>} description={t("Visualize estados de sincronização e disponibilidade dos arquivos e acesse o DriveSync pelo Nautilus.")}>{download && <ExtensionChannels repository="nautilus"/>}</CompactCard>
  <CompactCard title="Dolphin" planned status={t("Em planejamento")} icon={<img className="object-contain" src={base+"icons/dolphin.svg"} alt="" width="48" height="48"/>} description={t("Aberto à colaboração da comunidade")}><a className="text-link" href={organization+"/dolphin"}>{t("Colaborar no GitHub")} <ArrowUpRight size={16}/></a></CompactCard>
  </CardGrid>;
 }
@@ -99,43 +100,31 @@ function Development() {
     <section className="section"><h2>{t("Tr\xEAs maneiras de participar")}</h2><div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"><article><h3>{t("Relatar um problema")}</h3><p>{t("Conte o que esperava, o que aconteceu e como reproduzir. Remova dados pessoais dos registros.")}</p><a className="text-link" href={`${repo}/issues`}>{t("Abrir uma issue")} <ArrowUpRight size={16} /></a></article><article><h3>{t("Testar os fluxos")}</h3><p>{t("Consulte as instru\xE7\xF5es de desenvolvimento e use contas e arquivos de teste substitu\xEDveis.")}</p><RepositoryLink>{t("Consultar instru\xE7\xF5es")}</RepositoryLink></article><article><h3>{t("Contribuir com c\xF3digo")}</h3><p>{t("Converse sobre o escopo e consulte as orienta\xE7\xF5es do reposit\xF3rio antes de iniciar mudan\xE7as maiores.")}</p><RepositoryLink>{t("Explorar o c\xF3digo")}</RepositoryLink></article></div></section>
     <EditorialSection title={<>{t("Para desenvolvedores")}</>}><p>{t("A API D-Bus permite desenvolver clientes, widgets e extensões independentes. Indicator1 fornece indicadores prontos; Desktop1 oferece estados de sincronização; Files1 integra gerenciadores de arquivos; Engine1 permite gerenciar o mecanismo de sincronização.")}</p><a className="text-link" href={`${repo}/blob/main/docs/DBUS_API.md`}>{t("Consultar documentação da API")}<ArrowUpRight size={16} /></a></EditorialSection><FAQ /></>;
 }
-const downloadUrls = {
-  gnomeShell: `${organization}/gnome-shell`,
-  nautilus: `${organization}/nautilus`,
-};
-
-function DownloadAction({ url, label }: { url: string | null; label: string }) {
-  const { t } = useI18n();
-  return <div className="mt-4 flex min-w-0 flex-wrap items-center gap-3 [&>a]:h-auto [&>a]:min-h-10 [&>a]:max-w-full [&>a]:whitespace-normal [&>a]:break-all [&>a]:py-2 [&>a]:text-left">{url ? <Button nativeButton={false} render={<a href={url} />}><Download size={16} /> {label}</Button> : <><Button disabled><Download size={16} /> {label}</Button><span className="download-status">{t("Em breve")}</span></>}</div>;
+function ExtensionChannels({repository}: {repository: 'gnome-shell' | 'nautilus'}) {
+ const {t}=useI18n();
+ return <div className="grid min-w-0 gap-2">
+ <DistributionChannel name="GitHub Releases" description={t("Pacotes RPM e checksums")} url={organization+"/"+repository+"/releases"}/>
+ <DistributionChannel name="Fedora COPR" description={t("Repositório de pacotes para Fedora")} url="https://copr.fedorainfracloud.org/coprs/rafatosta/drivesync/"/>
+ </div>;
 }
 
-type PublishedRelease = { tag_name: string; html_url: string; draft: boolean; assets: { name: string; browser_download_url: string }[] };
-function PublishedDownloads() {
-  const { t } = useI18n();
-  const [releases, setReleases] = useState<PublishedRelease[] | null>(null);
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch('https://api.github.com/repos/drivesync-org/drivesync/releases?per_page=20', { signal: controller.signal })
-      .then(response => { if (!response.ok) throw new Error('Release lookup failed'); return response.json(); })
-      .then((data: PublishedRelease[]) => { if (!Array.isArray(data)) throw new Error('Invalid releases'); setReleases(data.filter(release => !release.draft && release.assets.some(asset => /\.flatpak$/i.test(asset.name)))); })
-      .catch(() => { if (!controller.signal.aborted) setFailed(true); });
-    return () => controller.abort();
-  }, []);
-  return <div aria-live="polite">{failed ? <p>{t("Não foi possível consultar as versões. Use o GitHub Releases.")}</p> : releases === null ? <p>{t("Consultando versões publicadas…")}</p> : releases.length === 0 ? <p>{t("Nenhum pacote Flatpak publicado no momento.")}</p> : releases.map(release => <article key={release.tag_name}><h3>{t("Versão publicada")} · {release.tag_name}</h3>{release.assets.filter(asset => /\.flatpak$/i.test(asset.name)).map(asset => <DownloadAction key={asset.name} url={asset.browser_download_url} label={t("Baixar Flatpak") + ' · ' + asset.name} />)}<a className="text-link" href={release.html_url}>{t("Ver notas da versão")}</a></article>)}</div>;
-}
 function Downloads() {
   const { t } = useI18n();
   return <>
     <PageHeading eyebrow={t("Download")} title={t("Instale o DriveSync.")}>{t("Escolha o aplicativo para Linux e as integrações opcionais para seu ambiente de trabalho.")}</PageHeading>
-    <section className="grid min-w-0 grid-cols-1 gap-5 rounded-xl border border-t-3 border-t-primary bg-muted p-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:p-7 [&>img]:size-16 sm:[&>img]:size-24 [&_p]:mb-3 [&_p]:text-muted-foreground" aria-labelledby="download-app-title">
-      <img src={base + 'icon.svg'} alt="" width="96" height="96" />
-      <div><h2 id="download-app-title">DriveSync</h2><p>{t("Aplicativo principal · Linux")}</p><p>{t("Flatpak para Linux x86_64.")}</p><PublishedDownloads /><DownloadAction url={`${repo}/releases`} label={t("Consultar versões no GitHub Releases")} /><p><a className="text-link" href={installer}>{t("Compilações no GitHub Actions (exige conta no GitHub)")}</a></p></div>
+    <section aria-labelledby="download-app-title" className="section">
+      <div className="flex items-center gap-4"><img src={base+"icon.svg"} alt="" width="64" height="64"/><header><h2 id="download-app-title" className="mb-1!">{t("Aplicativo principal")}</h2><p className="m-0!">{t("Flatpak para Linux x86_64.")}</p></header></div>
+      <CardGrid columns={2}>
+        <DistributionChannel name="GitHub Releases" description={t("Pacotes publicados e notas das versões")} url={repo+"/releases"}/>
+        <DistributionChannel name={t("Flathub — Estável")} description={t("Canal estável do Flathub")} enabled={false}/>
+        <DistributionChannel name="Flathub — Beta" description={t("Canal beta do Flathub")} enabled={false}/>
+        <DistributionChannel name="GitHub Actions" description={t("Artefatos de desenvolvimento")} url={installer} enabled={false}/>
+      </CardGrid>
     </section>
     <section className="section" aria-labelledby="desktop-integrations-title"><h2 id="desktop-integrations-title">{t("Integrações com o desktop")}</h2><p>{t("As extensões são opcionais e complementam o aplicativo principal.")}</p>
       <DesktopIntegrationGrid download />
     </section>
-    <EditorialSection title={<>{t("Instalação")}</>}><p>{t("Abra o GitHub Releases e baixe o Flatpak e seu checksum da versão desejada, quando publicada. O download é público e não exige conta no GitHub. Como alternativa, use o GitHub Actions: entre na sua conta, abra uma execução concluída com sucesso em main e baixe o artefato DriveSync-<commit>-x86_64. Extraia o ZIP; os artefatos expiram após 30 dias. Confira o checksum antes de instalar.")}</p><p>{t("Pacotes Flatpak independentes não têm atualização automática. Consulte as notas da versão e mantenha backups independentes.")}</p><p>{t("Requisitos: Linux x86_64 com Flatpak, runtime GNOME 50, Secret Service e XDG Desktop Portal. A pasta local sugerida é ~/DriveSync/<conta>. Outras pastas podem exigir acesso pelo portal ou permissões adicionais.")}</p><a className="text-link" href={`${repo}/blob/main/docs/USER_GUIDE.md`}>{t("Guia de instalação e atualização")} <ArrowUpRight size={16} /></a></EditorialSection>
+    <EditorialSection title={<>{t("Instalação")}</>}><p>{t("Abra o GitHub Releases e baixe o Flatpak e seu checksum da versão desejada, quando publicada. O download é público e não exige conta no GitHub. Confira o checksum antes de instalar.")}</p><p>{t("Pacotes Flatpak independentes não têm atualização automática. Consulte as notas da versão e mantenha backups independentes.")}</p><p>{t("Requisitos: Linux x86_64 com Flatpak, runtime GNOME 50, Secret Service e XDG Desktop Portal. A pasta local sugerida é ~/DriveSync/<conta>. Outras pastas podem exigir acesso pelo portal ou permissões adicionais.")}</p><a className="text-link" href={`${repo}/blob/main/docs/USER_GUIDE.md`}>{t("Guia de instalação e atualização")} <ArrowUpRight size={16} /></a></EditorialSection>
 <EditorialSection id="oauth" title={<>{t("Primeiros passos")}</>}><p>{t("Após instalar, siga o guia de configuração para conectar sua conta e iniciar a sincronização.")}</p><a className="text-link" href={`${base}primeiros-passos/#oauth`}>{t("Configurar o DriveSync")} <ArrowUpRight size={16} /></a></EditorialSection>
 
   </>;
