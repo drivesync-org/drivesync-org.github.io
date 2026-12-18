@@ -335,6 +335,17 @@ export const english = {
   "DriveSync — Sincronização de arquivos na nuvem para Linux": "DriveSync — Cloud file synchronization for Linux",
   "Cliente independente de sincronização de arquivos na nuvem para Linux. Atualmente, suporta Google Drive.": "An independent cloud file synchronization client for Linux. Currently supports Google Drive.",
   "O DriveSync aproxima os serviços de armazenamento na nuvem do desktop Linux. Atualmente, suporta Google Drive. Acompanhe as funcionalidades, prioridades e o desenvolvimento.": "DriveSync brings cloud storage services closer to the Linux desktop. It currently supports Google Drive. Follow features, priorities and development.",
+  "Consultando versões publicadas…": "Checking published releases…",
+  "Nenhum pacote Flatpak publicado no momento.": "No published Flatpak package at the moment.",
+  "Não foi possível consultar as versões. Use o GitHub Releases.": "Could not check releases. Use GitHub Releases.",
+  "Baixar Flatpak": "Download Flatpak",
+  "Versão publicada": "Published release",
+  "Ver notas da versão": "View release notes",
+  "O site consulta a API pública do GitHub para listar versões disponíveis. Essa consulta pode compartilhar dados técnicos da requisição, como o endereço IP, com o GitHub.": "The website queries the public GitHub API to list available releases. This request may share technical data, such as your IP address, with GitHub.",
+  "Guia de credenciais OAuth": "OAuth credentials guide",
+  "Quais serviços de armazenamento são suportados?": "Which storage services are supported?",
+  "Atualmente, apenas Google Drive. Outros serviços não estão disponíveis e não possuem prazo anunciado.": "Currently, only Google Drive. Other services are not available and have no announced release date.",
+  "a nuvem e seus arquivos.": "the cloud and your files.",
 } as const
 
 export type TranslationKey = keyof typeof english
