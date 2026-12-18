@@ -1,6 +1,6 @@
 # DriveSync website
 
-Public website for DriveSync, an independent Google Drive client for Linux.
+Public website for DriveSync, an independent cloud file synchronization client for Linux. Google Drive is currently the only supported provider.
 This repository contains the website; application development remains in the DriveSync application repository.
 
 ## Development
