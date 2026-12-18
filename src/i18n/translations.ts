@@ -438,6 +438,9 @@ export const english = {
   "Desenvolva sua própria integração": "Build your own integration",
   "Aplicativos de terceiros podem integrar-se ao DriveSync por meio de suas APIs D-Bus, respeitando as permissões e os recursos disponibilizados pelo aplicativo.": "Third-party applications can integrate with DriveSync through its D-Bus APIs, subject to the permissions and capabilities provided by the application.",
   "Documentação das APIs D-Bus": "D-Bus API documentation",
+  "Código aberto · Linux": "Open source · Linux",
+  "sempre com você.": "always with you.",
+  "Sincronize seus arquivos entre a nuvem e seu computador, com múltiplas contas e controle sobre o armazenamento local.": "Sync your files between the cloud and your computer, with multiple accounts and control over local storage.",
 } as const
 
 export type TranslationKey = keyof typeof english
