@@ -455,6 +455,23 @@ export const english = {
   "Pacotes RPM e checksums": "RPM packages and checksums",
   "Repositório de pacotes para Fedora": "Package repository for Fedora",
   "Abra o GitHub Releases e baixe o Flatpak e seu checksum da versão desejada, quando publicada. O download é público e não exige conta no GitHub. Confira o checksum antes de instalar.": "Open GitHub Releases and download the Flatpak and checksum for the desired version when published. Downloads are public and do not require a GitHub account. Verify the checksum before installing.",
+  "Desenvolvedores": "Developers",
+  "Contribua com o DriveSync": "Contribute to DriveSync",
+  "Conheça a organização do projeto e participe do desenvolvimento de um software livre de sincronização de arquivos.": "Learn how the project is organized and contribute to free and open-source file synchronization software.",
+  "Sobre o projeto": "About the project",
+  "O DriveSync utiliza Rust, GTK4 e Libadwaita. O mecanismo de sincronização é separado da interface gráfica e organiza a comunicação com os provedores, a detecção de alterações e as operações sobre arquivos. O Flatpak define o ambiente de desenvolvimento e distribuição.": "DriveSync uses Rust, GTK4 and Libadwaita. The synchronization engine is separate from the graphical interface and organizes provider communication, change detection and file operations. Flatpak defines the development and distribution environment.",
+  "Como contribuir": "How to contribute",
+  "Contribuições de código, testes, traduções, documentação e integrações são bem-vindas. Discuta mudanças significativas em uma issue antes de implementar. Mantenha as alterações focadas e descreva os testes e limitações no pull request.": "Code, tests, translations, documentation and integrations are welcome. Discuss substantial changes in an issue before implementation. Keep changes focused and describe tests and limitations in the pull request.",
+  "Diretrizes de contribuição": "Contribution guidelines",
+  "Inteligência artificial no desenvolvimento": "AI-assisted development",
+  "Contribuições assistidas por IA são aceitas. O colaborador deve compreender, revisar e validar o código, respeitar a arquitetura e os contratos do projeto e preservar a segurança dos dados. Informe os testes realizados e as limitações conhecidas.": "AI-assisted contributions are accepted. Contributors must understand, review and validate the code, respect the project's architecture and contracts, and preserve data safety. Report the tests performed and known limitations.",
+  "Instruções para agentes de IA": "Instructions for AI agents",
+  "Desenvolva integrações": "Build integrations",
+  "A API pública D-Bus permite criar indicadores, extensões de gerenciadores de arquivos e aplicações independentes para monitorar ou gerenciar a sincronização, sem modificar o núcleo do DriveSync.": "The public D-Bus API lets you build indicators, file manager extensions and independent applications to monitor or manage synchronization without modifying the DriveSync core.",
+  "Documentação técnica": "Technical documentation",
+  "Guia de desenvolvimento": "Development guide",
+  "Validação e testes": "Validation and testing",
+  "Índice da documentação": "Documentation index",
 } as const
 
 export type TranslationKey = keyof typeof english
