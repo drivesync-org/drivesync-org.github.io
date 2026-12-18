@@ -329,6 +329,12 @@ export const english = {
   "Painel e contas": "Dashboard and accounts",
   "Conflitos e segurança": "Conflicts and safety",
   "Acompanhe contas, operações e situações que exigem atenção.": "Monitor accounts, operations and situations that need attention.",
+  "Seus arquivos na nuvem,": "Your cloud files,",
+  "Sincronize arquivos entre a nuvem e seu computador Linux, com múltiplas contas e controle sobre o armazenamento local. Atualmente, o Google Drive é o único serviço suportado.": "Sync files between the cloud and your Linux computer, with multiple accounts and control over local storage. Google Drive is currently the only supported service.",
+  "Sincronização de arquivos na nuvem para Linux.": "Cloud file synchronization for Linux.",
+  "DriveSync — Sincronização de arquivos na nuvem para Linux": "DriveSync — Cloud file synchronization for Linux",
+  "Cliente independente de sincronização de arquivos na nuvem para Linux. Atualmente, suporta Google Drive.": "An independent cloud file synchronization client for Linux. Currently supports Google Drive.",
+  "O DriveSync aproxima os serviços de armazenamento na nuvem do desktop Linux. Atualmente, suporta Google Drive. Acompanhe as funcionalidades, prioridades e o desenvolvimento.": "DriveSync brings cloud storage services closer to the Linux desktop. It currently supports Google Drive. Follow features, priorities and development.",
 } as const
 
 export type TranslationKey = keyof typeof english
