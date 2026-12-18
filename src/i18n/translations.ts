@@ -524,6 +524,13 @@ export const english = {
   "Referência conceitual: Unison": "Conceptual reference: Unison",
   "Referência citada no código: OSTEP": "Reference cited in source: OSTEP",
   "Fluxo simplificado; o Orchestrator coordena a análise, execução e confirmação, enquanto o Inventory mantém evidências duráveis.": "Simplified flow; the Orchestrator coordinates analysis, execution and confirmation, while Inventory maintains durable evidence.",
+  "Referências": "References",
+  "Referências técnicas e bibliográficas": "Technical and bibliographic references",
+  "Fontes explicitamente registradas no código e na documentação do DriveSync. Levantamento em andamento.": "Sources explicitly recorded in DriveSync code and documentation. Collection in progress.",
+  "Livros e fundamentos computacionais": "Books and computing foundations",
+  "Produtor-consumidor, filas limitadas e escalonamento concorrente.": "Producer-consumer, bounded queues and concurrent scheduling.",
+  "Fonte no repositório": "Repository source",
+  "Consultar publicação": "Read publication",
 } as const
 
 export type TranslationKey = keyof typeof english
