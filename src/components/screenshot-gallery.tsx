@@ -36,5 +36,5 @@ export function ScreenshotGallery() {
  </div>
  <div className="carousel-controls"><Button size="icon-sm" variant="outline" disabled={index===0} aria-label={t("Captura anterior")} onClick={()=>move(-1)}><ArrowLeft/></Button><div className="carousel-dots">{captures.map((item,i)=><button type="button" key={item.title} aria-label={t(item.title)} aria-pressed={i===index} onClick={()=>setIndex(i)}><span/></button>)}</div><Button size="icon-sm" variant="outline" disabled={index===captures.length-1} aria-label={t("Próxima captura")} onClick={()=>move(1)}><ArrowRight/></Button></div>
  <p className="carousel-caption" aria-live="polite">{t(capture.title)} · {index+1} {t("de")} {captures.length}</p>
- <p className="gallery-note">{t("Capturas com contas fictícias e estados simulados. Demonstram a interface, sem representar operações reais no Google Drive.")}</p></section>;
+ </section>;
 }
