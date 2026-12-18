@@ -472,6 +472,8 @@ export const english = {
   "Guia de desenvolvimento": "Development guide",
   "Validação e testes": "Validation and testing",
   "Índice da documentação": "Documentation index",
+  "Reproduzir carrossel": "Play carousel",
+  "Pausar carrossel": "Pause carousel",
 } as const
 
 export type TranslationKey = keyof typeof english
