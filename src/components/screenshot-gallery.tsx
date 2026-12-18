@@ -45,6 +45,6 @@ export function ScreenshotGallery() {
     <div className="gallery-thumbnails" role="group" aria-label={t("Capturas de {group}", {
       group: t(group.title)
     })}>{group.items.map((item: Capture, index) => <button type="button" key={item.title} className="gallery-thumbnail" aria-pressed={captureIndex === index} onClick={() => setCaptureIndex(index)}><img src={`${import.meta.env.BASE_URL}screenshots/${locale === 'pt-BR' ? 'pt_BR' : 'en_US'}/${item.wide ?? item.compact}`} alt="" loading="lazy" /><span>{t(item.title)}</span></button>)}</div>
-    <p className="gallery-note">{t("Capturas da Alpha com contas fictícias e estados simulados. Demonstram a interface, sem representar operações reais no Google Drive.")}</p>
+    <p className="gallery-note">{t("Capturas com contas fictícias e estados simulados. Demonstram a interface, sem representar operações reais no Google Drive.")}</p>
   </section>;
 }

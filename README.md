@@ -48,8 +48,8 @@ Run `npm test` for locale selection and translation coverage checks.
 
 ## Terms of service
 
-The bilingual terms of service are published at `/termos/` and reuse the existing language selector and translation dictionary. The site's legal text describes the current technical preview and links to the GPL-3.0-only license in the `main` branch.
+The bilingual terms of service are published at `/termos/` and reuse the existing language selector and translation dictionary. The site's legal text describes the application and links to the GPL-3.0-only license in the `main` branch.
 
 ## Download page
 
-The `/download/` page prioritizes public GitHub Releases downloads, with experimental x86_64 Flatpak artifacts on GitHub Actions as a secondary option, and links to the installation guide and the optional GNOME Shell and Nautilus repositories. Workflow downloads require GitHub sign-in and expire after 30 days. Do not advertise a stable release or Flathub availability before publication. Personal OAuth setup instructions track the application user guide.
+The `/download/` page prioritizes public GitHub Releases downloads, with development x86_64 Flatpak artifacts on GitHub Actions as a secondary option, and links to the installation guide and the optional GNOME Shell and Nautilus repositories. Workflow downloads require GitHub sign-in and expire after 30 days. Release identifiers and package filenames come from GitHub; do not hardcode release maturity in site copy. Personal OAuth setup instructions track the application user guide.
