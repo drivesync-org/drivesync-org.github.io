@@ -345,6 +345,7 @@ export const english = {
   "Referências técnicas e bibliográficas do DriveSync.": "DriveSync technical and bibliographic references.",
   "Desenvolvedores — DriveSync": "Developers — DriveSync",
   "Conheça o projeto DriveSync, contribua com código e desenvolva integrações.": "Explore DriveSync, contribute code and develop integrations.",
+  "Fechar": "Close",
 } as const
 
 export type TranslationKey = keyof typeof english
