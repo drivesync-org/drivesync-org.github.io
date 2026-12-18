@@ -81,3 +81,6 @@ a { text-decoration:none; } p { line-height:1.75; } h1,h2,h3,p,figure { margin:0
 .hero { background: radial-gradient(ellipse at 85% 35%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 65%); }
 .hero-image { background: linear-gradient(145deg,var(--accent),var(--muted) 75%); }
 .closing { background:linear-gradient(135deg,var(--accent),var(--muted)); }
+
+/* Provider and desktop brand marks */
+.brand-icon{display:block;width:48px;height:48px;object-fit:contain;flex-shrink:0}.dark .gnome-icon{filter:invert(1)}.provider-grid .download-card{align-items:center;text-align:center}.provider-grid .brand-icon{width:56px;height:56px}
