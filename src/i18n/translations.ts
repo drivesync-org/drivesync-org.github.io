@@ -435,6 +435,9 @@ export const english = {
   "Colaborar no GitHub": "Contribute on GitHub",
   "Suportado": "Supported",
   "Provedores de armazenamento": "Storage providers",
+  "Desenvolva sua própria integração": "Build your own integration",
+  "Aplicativos de terceiros podem integrar-se ao DriveSync por meio de suas APIs D-Bus, respeitando as permissões e os recursos disponibilizados pelo aplicativo.": "Third-party applications can integrate with DriveSync through its D-Bus APIs, subject to the permissions and capabilities provided by the application.",
+  "Documentação das APIs D-Bus": "D-Bus API documentation",
 } as const
 
 export type TranslationKey = keyof typeof english
