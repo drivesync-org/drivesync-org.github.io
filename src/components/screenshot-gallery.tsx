@@ -1,5 +1,5 @@
 import { useI18n } from '@/i18n/useI18n';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Screenshot } from '@/components/screenshot';
@@ -22,29 +22,19 @@ const groups = [{ title: 'Painel e contas', items: [
 { title: "Confirmar exclusões", description: "Confirmar exclusões", wide: "09-deletion-confirmation.png" }
 ] }];
 export function ScreenshotGallery() {
-  const { t, locale } = useI18n();
-  useEffect(() => {
-    if (window.location.hash === '#galeria') document.getElementById('galeria')?.scrollIntoView();
-  }, []);
-  const [groupIndex, setGroupIndex] = useState(0);
-  const [captureIndex, setCaptureIndex] = useState(0);
-  const format = 'wide';
-  const group = groups[groupIndex];
-  const capture: Capture = group.items[captureIndex];
-  const selectedFormat = capture[format] ? format : capture.wide ? 'wide' : 'compact';
-  const src = capture[selectedFormat]!;
-  return <section className="section gallery" id="galeria" aria-labelledby="gallery-title">
-    <div className="section-heading horizontal"><div><p className="eyebrow">{t("Conhe\xE7a as telas")}</p><h2 id="gallery-title">{t("O aplicativo, de perto.")}</h2></div><p>{t("Acompanhe contas, operações e situações que exigem atenção.")}</p></div>
-    <div className="gallery-categories" role="group" aria-label={t("Assunto das capturas")}>{groups.map((item, index) => <Button key={item.title} variant={groupIndex === index ? 'secondary' : 'ghost'} aria-pressed={groupIndex === index} onClick={() => {
-        setGroupIndex(index);
-        setCaptureIndex(0);
-      }}>{t(item.title)}</Button>)}</div>
-    <div className="gallery-toolbar"><span>{t(group.title)} · {captureIndex + 1} {t("de")} {group.items.length}</span></div>
-    <div className={`gallery-stage gallery-${selectedFormat}`}><Screenshot src={src} title={t(capture.title)} description={t(capture.description)} /></div>
-    <div className="gallery-selection"><h3 aria-live="polite">{t(capture.title)}</h3><div><Button size="icon-sm" variant="outline" disabled={captureIndex === 0} aria-label={t("Captura anterior")} onClick={() => setCaptureIndex(index => index - 1)}><ArrowLeft /></Button><Button size="icon-sm" variant="outline" disabled={captureIndex === group.items.length - 1} aria-label={t("Pr\xF3xima captura")} onClick={() => setCaptureIndex(index => index + 1)}><ArrowRight /></Button></div></div>
-    <div className="gallery-thumbnails" role="group" aria-label={t("Capturas de {group}", {
-      group: t(group.title)
-    })}>{group.items.map((item: Capture, index) => <button type="button" key={item.title} className="gallery-thumbnail" aria-pressed={captureIndex === index} onClick={() => setCaptureIndex(index)}><img src={`${import.meta.env.BASE_URL}screenshots/${locale === 'pt-BR' ? 'pt_BR' : 'en_US'}/${item.wide ?? item.compact}`} alt="" loading="lazy" /><span>{t(item.title)}</span></button>)}</div>
-    <p className="gallery-note">{t("Capturas com contas fictícias e estados simulados. Demonstram a interface, sem representar operações reais no Google Drive.")}</p>
-  </section>;
+ const {t}=useI18n();
+ const captures: Capture[]=groups.flatMap(group=>group.items);
+ const [index,setIndex]=useState(0);
+ const start=useRef<number|null>(null);
+ const swiped=useRef(false);
+ const capture=captures[index];
+ const move=(delta:number)=>setIndex(i=>Math.max(0,Math.min(captures.length-1,i+delta)));
+ useEffect(()=>{if(window.location.hash==='#galeria')document.getElementById('galeria')?.scrollIntoView()},[]);
+ return <section className="hero-carousel" id="galeria" aria-label={t("Conheça as telas")} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}}}>
+ <div className="carousel-frame" onTouchStart={e=>{start.current=e.touches[0].clientX;swiped.current=false}} onTouchEnd={e=>{if(start.current!==null){const delta=e.changedTouches[0].clientX-start.current;if(Math.abs(delta)>50){swiped.current=true;move(delta<0?1:-1)}start.current=null}}} onClickCapture={e=>{if(swiped.current){e.preventDefault();e.stopPropagation();swiped.current=false}}}>
+ <Screenshot src={capture.wide??capture.compact!} title={t(capture.title)} description={t(capture.description)}/>
+ </div>
+ <div className="carousel-controls"><Button size="icon-sm" variant="outline" disabled={index===0} aria-label={t("Captura anterior")} onClick={()=>move(-1)}><ArrowLeft/></Button><div className="carousel-dots">{captures.map((item,i)=><button type="button" key={item.title} aria-label={t(item.title)} aria-pressed={i===index} onClick={()=>setIndex(i)}><span/></button>)}</div><Button size="icon-sm" variant="outline" disabled={index===captures.length-1} aria-label={t("Próxima captura")} onClick={()=>move(1)}><ArrowRight/></Button></div>
+ <p className="carousel-caption" aria-live="polite">{t(capture.title)} · {index+1} {t("de")} {captures.length}</p>
+ <p className="gallery-note">{t("Capturas com contas fictícias e estados simulados. Demonstram a interface, sem representar operações reais no Google Drive.")}</p></section>;
 }
