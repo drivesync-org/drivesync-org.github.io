@@ -8,6 +8,6 @@ export interface StorageProvider {
 /** Single source for the provider cards and the FAQ answer. */
 export const providers: StorageProvider[] = [
   { name: 'Google Drive', icon: 'google-drive.svg', available: true },
-  { name: 'Dropbox', icon: 'dropbox.svg', available: false },
+  { name: 'Dropbox', icon: 'dropbox.svg', available: true },
   { name: 'OneDrive', icon: 'onedrive.svg', available: false },
 ]

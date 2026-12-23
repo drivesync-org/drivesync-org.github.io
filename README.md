@@ -1,6 +1,6 @@
 # DriveSync website
 
-Public website for DriveSync, an independent cloud file synchronization client for Linux. It supports multiple storage providers; the published release connects Google Drive accounts, with Dropbox and OneDrive coming soon.
+Public website for DriveSync, an independent cloud file synchronization client for Linux. It supports multiple storage providers; the published release connects Google Drive and Dropbox accounts, with OneDrive coming soon.
 This repository contains the website; application development remains in the DriveSync application repository.
 
 ## Development
@@ -37,7 +37,7 @@ https://drivesync-org.github.io/.
 
 Application claims should track the current [application README](https://github.com/drivesync-org/drivesync) and verified behavior. Desktop integrations are maintained in the [DriveSync organization](https://github.com/drivesync-org). The gallery uses nine current application screenshots with fictional accounts and simulated states, including synchronization, history, conflicts and deletion confirmation. These captures do not validate live provider operations.
 Donation channels are configured on the donations page using the established links from ZapZap (GitHub Sponsors, Ko-fi, PayPal, Wise and Pix). Payments are handled externally. Update the privacy policy when data practices change.
-Storage providers are listed once in `src/providers.ts`, used by the home page cards and the FAQ. When a published application release supports a provider, set its `available` to `true` and update the getting started, privacy and terms pages, which still describe only the Google connection.
+Storage providers are listed once in `src/providers.ts`, used by the home page cards and the FAQ. When a published application release supports a provider, set its `available` to `true` and update the getting started, privacy and terms pages.
 No analytics, contact form, tracking cookies or payment processing are included.
 Theme and explicit language preferences are saved in the browser's local storage.
 
