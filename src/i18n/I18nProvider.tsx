@@ -4,14 +4,14 @@ import { detectLocale, STORAGE_KEY } from './locale'
 import { translations, type Locale, type TranslationKey } from './translations'
 
 const metadata = {
-  app: ['DriveSync — Sincronização de arquivos na nuvem para Linux', 'Cliente independente de sincronização de arquivos na nuvem para Linux. Atualmente, suporta Google Drive.'],
+  app: ['DriveSync — Sincronização de arquivos na nuvem para Linux', 'Mantenha seus arquivos sincronizados com a nuvem no Linux. Aplicativo livre e de código aberto, com várias contas, escolha de pastas e arquivos sob demanda.'],
   'getting-started': ['Primeiros passos — DriveSync', 'Da instalação à primeira sincronização: configure o DriveSync passo a passo.'],
   download: ['Download — DriveSync', 'Conheça as opções de instalação do DriveSync e suas integrações com o desktop Linux.'],
   integrations: ['Integrações — DriveSync', 'Conheça as integrações do DriveSync com o desktop.'],
   references: ['Referências — DriveSync', 'Referências técnicas e bibliográficas do DriveSync.'],
   development: ['Desenvolvedores — DriveSync', 'Conheça o projeto DriveSync, contribua com código e desenvolva integrações.'],
   donations: ['Doações — DriveSync', 'Conheça as formas de apoiar o desenvolvimento e a manutenção do DriveSync.'],
-  privacy: ['Política de privacidade — DriveSync', 'Saiba como o site e o aplicativo DriveSync utilizam dados e permissões do Google.'],
+  privacy: ['Política de privacidade — DriveSync', 'Saiba como o site e o aplicativo DriveSync utilizam seus dados e as permissões das contas conectadas.'],
   terms: ['Termos de Serviço — DriveSync', 'Leia as condições de uso, limitações e licença de código aberto do DriveSync.'],
 } as const
 
