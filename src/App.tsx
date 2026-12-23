@@ -150,9 +150,8 @@ function Downloads() {
       <div className="flex items-center gap-4"><img src={base+"icon.svg"} alt="" width="64" height="64"/><header><h2 id="download-app-title" className="mb-1!">{t("Aplicativo principal")}</h2><p className="m-0!">{t("Flatpak para Linux x86_64.")}</p><LatestReleaseLine /></header></div>
       <CardGrid columns={2}>
         <DistributionChannel name="GitHub Releases" description={t("Pacotes publicados e notas das versões")} url={repo+"/releases"}/>
-        <DistributionChannel name={t("Flathub — Estável")} description={t("Canal estável do Flathub")} enabled={false}/>
-        <DistributionChannel name="Flathub — Beta" description={t("Canal beta do Flathub")} enabled={false}/>
-        <DistributionChannel name="GitHub Actions" description={t("Artefatos de desenvolvimento")} url={installer} enabled={false}/>
+        <DistributionChannel name="Flathub" description={t("Instalação e atualizações pela loja de aplicativos")} enabled={false}/>
+        <DistributionChannel name="GitHub Actions" description={t("Compilações de desenvolvimento; exigem login no GitHub")} url={installer}/>
       </CardGrid>
     </section>
     <section className="section" aria-labelledby="desktop-integrations-title"><h2 id="desktop-integrations-title">{t("Integrações com o desktop")}</h2><p>{t("As extensões são opcionais e complementam o aplicativo principal.")}</p>
