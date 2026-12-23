@@ -126,7 +126,7 @@ export const english = {
   "No DriveSync, adicione uma conta do Google, leia o guia e selecione Criar credenciais pessoais.": "In DriveSync, add a Google account, read the guide and select Create personal credentials.",
   "No Google, use a conta que deseja sincronizar e crie um cliente OAuth Desktop em modo Personal.": "In Google, use the account you want to synchronize and create a Desktop OAuth client in Personal mode.",
   "Cada conta do Google precisa de suas próprias credenciais; a mesma conta pode reutilizá-las em outro computador. Guarde o JSON em segurança. O DriveSync não inclui um cliente OAuth compartilhado do Google, e o modo Personal não representa certificação pelo Google.": "Each Google account needs its own credentials; the same account can reuse them on another computer. Keep the JSON secure. DriveSync does not include a shared Google OAuth client, and Personal mode does not represent Google certification.",
-  "Privacidade · Atualizada em 22 de dezembro de 2026": "Privacy · Updated December 22, 2026",
+  "Privacidade · Atualizada em 23 de dezembro de 2026": "Privacy · Updated December 23, 2026",
   "Termos de Serviço · Atualizados em 12 de dezembro de 2026": "Terms of Service · Updated December 12, 2026",
   "Contas sincronizadas": "Synchronized accounts",
   "Sincronização em andamento": "Synchronization in progress",
@@ -354,6 +354,7 @@ export const english = {
   "Código e integrações": "Code and integrations",
   "Colabore com novos provedores, extensões, correções e melhorias na Engine ou na interface.": "Contribute new providers, extensions, fixes and improvements to the Engine or interface.",
   "Melhore guias de instalação, configuração, uso e desenvolvimento.": "Improve installation, setup, usage and development guides.",
+  "Quando instalado pelos pacotes publicados no GitHub, o aplicativo consulta a API pública do GitHub no máximo uma vez por dia, com a janela em uso, para avisar sobre novas versões. A consulta não envia dados de contas ou arquivos, mas o GitHub pode tratar dados técnicos da requisição, como o endereço IP.": "When installed from the packages published on GitHub, the application queries the public GitHub API at most once a day, while its window is in use, to announce new versions. The request sends no account or file data, but GitHub may process technical request data, such as your IP address.",
 } as const
 
 export type TranslationKey = keyof typeof english
