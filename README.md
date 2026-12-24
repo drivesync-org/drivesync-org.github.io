@@ -1,6 +1,6 @@
 # DriveSync website
 
-Public website for DriveSync, an independent cloud file synchronization client for Linux. It supports multiple storage providers; the published release connects Google Drive accounts, with Dropbox and OneDrive coming soon.
+Public website for DriveSync, an independent cloud file synchronization client for Linux. It supports multiple storage providers; the published release connects Google Drive and Dropbox accounts, with OneDrive coming soon.
 This repository contains the website; application development remains in the DriveSync application repository.
 
 ## Development
@@ -37,7 +37,7 @@ https://drivesync-org.github.io/.
 
 Application claims should track the current [application README](https://github.com/drivesync-org/drivesync) and verified behavior. Desktop integrations are maintained in the [DriveSync organization](https://github.com/drivesync-org). The gallery uses nine current application screenshots with fictional accounts and simulated states, including synchronization, history, conflicts and deletion confirmation. These captures do not validate live provider operations.
 Donation channels are configured on the donations page using the established links from ZapZap (GitHub Sponsors, Ko-fi, PayPal, Wise and Pix). Payments are handled externally. Update the privacy policy when data practices change.
-Storage providers are listed once in `src/providers.ts`, used by the home page cards and the FAQ. When a published application release supports a provider, set its `available` to `true` and update the getting started, privacy and terms pages, which still describe only the Google connection.
+Storage providers are listed once in `src/providers.ts`, used by the home page cards and the FAQ. When a published application release supports a provider, set its `available` to `true` and update the getting started, privacy and terms pages, which describe the connection to each available provider.
 No analytics, contact form, tracking cookies or payment processing are included.
 Theme and explicit language preferences are saved in the browser's local storage.
 
@@ -53,4 +53,4 @@ The bilingual terms of service are published at `/termos/` and reuse the existin
 
 ## Download page
 
-The `/download/` page prioritizes public GitHub Releases downloads, with development x86_64 Flatpak artifacts on GitHub Actions as a secondary option, and links to the installation guide and the optional GNOME Shell and Nautilus repositories. Workflow downloads require GitHub sign-in and expire after 30 days. Release identifiers and package filenames come from GitHub; do not hardcode release maturity or version numbers in site copy. The latest version is read from the GitHub API by `src/latest-release.ts` and hidden when the API is unavailable. Personal OAuth setup instructions track the application user guide.
+The `/download/` page prioritizes public GitHub Releases downloads, with development x86_64 Flatpak artifacts on GitHub Actions as a secondary option, and links to the installation guide and the optional GNOME Shell and Nautilus repositories. Workflow downloads require GitHub sign-in and expire after 30 days. Release identifiers and package filenames come from GitHub; do not hardcode release maturity or version numbers in site copy. The latest version and the direct links to its GNOME and KDE Plasma files are read from the GitHub API by `src/latest-release.ts`, which matches the release file names. When the API is unavailable, the version is hidden and the links open the latest release page. Personal OAuth setup instructions track the application user guide.
