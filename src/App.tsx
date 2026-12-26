@@ -151,7 +151,7 @@ function Downloads() {
     <PageHeading eyebrow={t("Download")} title={t("Instale o DriveSync.")}>{t("Escolha o aplicativo para Linux e as integrações opcionais para seu ambiente de trabalho.")}</PageHeading>
     <section aria-labelledby="download-app-title" className="section">
       <div className="flex items-center gap-4"><img src={base+"icon.svg"} alt="" width="64" height="64"/><header><h2 id="download-app-title" className="mb-1!">{t("Aplicativo principal")}</h2><p className="m-0!">{t("Flatpak para Linux x86_64.")}</p><LatestReleaseLine /></header></div>
-      <div className="mt-6">
+      <div className="my-6">
         <DistributionChannel name="Flatpak" description={t("Um único arquivo para GNOME, KDE Plasma e outros ambientes")} url={release?.flatpak?.url ?? latestReleaseUrl}/>
       </div>
       <h3>{t("Outros canais")}</h3>
