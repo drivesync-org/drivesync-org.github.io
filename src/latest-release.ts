@@ -9,10 +9,8 @@ export interface LatestRelease {
   version: string
   url: string
   publishedAt: string
-  /** Application bundle for GNOME and other desktops. */
+  /** Application bundle, the same for every desktop. */
   flatpak?: ReleaseFile
-  /** ZIP with the application, its Plasma interface and an installer. */
-  plasma?: ReleaseFile
 }
 
 interface Asset { name: string; browser_download_url: string }
@@ -43,7 +41,6 @@ export function useLatestRelease() {
           url: data.html_url,
           publishedAt: data.published_at,
           flatpak: findFile(data.assets, /^DriveSync-.*\.flatpak$/),
-          plasma: findFile(data.assets, /^DriveSync-KDE-Plasma-.*\.zip$/),
         }
         setRelease(latest)
         // One request per browsing session keeps visitors under the anonymous API limit.

@@ -2,10 +2,10 @@ import { useI18n } from '@/i18n/useI18n';
 export function ArchitectureOverview(){
  const {t}=useI18n();
  return <section className="section" id="arquitetura"><h2>{t("Sobre o projeto")}</h2>
- <p className="font-semibold">Rust · GTK4 · Libadwaita · Qt 6 · Kirigami · Tokio · SQLite · D-Bus · Flatpak</p>
+ <p className="font-semibold">Rust · GTK4 · Libadwaita · Tokio · SQLite · D-Bus · Flatpak</p>
  <h3 className="mt-6">{t("Arquitetura do sistema")}</h3>
  <div className="mx-auto my-5 grid max-w-3xl gap-2 rounded-xl border border-border bg-muted/40 p-3 sm:p-5">
- <div className="grid gap-2 sm:grid-cols-3"><div className="min-w-0 rounded-lg border border-border bg-popover p-3 text-center"><strong className="block">GTK4 / Libadwaita</strong><span className="text-xs text-muted-foreground">{t("Interface GNOME")}</span></div><div className="min-w-0 rounded-lg border border-border bg-popover p-3 text-center"><strong className="block">Qt 6 / Kirigami</strong><span className="text-xs text-muted-foreground">{t("Interface KDE Plasma")}</span></div><div className="min-w-0 rounded-lg border border-border bg-popover p-3 text-center"><strong className="block">GNOME / Nautilus</strong><span className="text-xs text-muted-foreground">{t("Extensões e widgets")}</span></div></div>
+ <div className="grid gap-2 sm:grid-cols-2"><div className="min-w-0 rounded-lg border border-border bg-popover p-3 text-center"><strong className="block">GTK4 / Libadwaita</strong><span className="text-xs text-muted-foreground">{t("Aplicativo, com temas GNOME e KDE Plasma")}</span></div><div className="min-w-0 rounded-lg border border-border bg-popover p-3 text-center"><strong className="block">GNOME / Nautilus</strong><span className="text-xs text-muted-foreground">{t("Extensões e widgets")}</span></div></div>
  <div aria-hidden="true" className="text-center text-primary">↕</div><div className="rounded-lg bg-accent p-2 text-center font-semibold text-accent-foreground">D-Bus API</div><div aria-hidden="true" className="text-center text-primary">↕</div>
  <div className="grid gap-2 rounded-xl border border-primary/40 p-3"><header className="text-center"><strong>Engine · Rust</strong><p className="m-0! text-xs!">{t("Serviço em segundo plano")}</p></header>
  <div className="min-w-0 rounded-lg border border-border bg-popover p-3 text-center"><strong className="block">Orchestrator</strong><span className="text-xs text-muted-foreground">{t("Coordenação e auditoria")}</span></div><div aria-hidden="true" className="text-center text-primary">↕</div>
