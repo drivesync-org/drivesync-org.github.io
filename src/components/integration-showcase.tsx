@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { DemoVideo } from '@/components/demo-video';
 import { Screenshot } from '@/components/screenshot';
 import { SectionHeading } from '@/components/page-layout';
 import { useI18n } from '@/i18n/useI18n';
 
-function Feature({ image, title, tall = false, children }: { image: string; title: string; tall?: boolean; children: ReactNode }) {
+function Feature({ image, video, title, tall = false, children }: { image: string; video?: string; title: string; tall?: boolean; children: ReactNode }) {
  return <article className="grid items-center gap-4 lg:grid-cols-2 lg:gap-10 lg:even:[&>div:first-child]:order-last">
- <div className={`w-full ${tall ? 'mx-auto max-w-sm' : ''}`}><Screenshot src={image} title={title} description={title} plain /></div>
+ <div className={`w-full ${tall ? 'mx-auto max-w-sm' : ''}`}>{video ? <DemoVideo src={video} poster={image} title={title} /> : <Screenshot src={image} title={title} description={title} plain />}</div>
  <div className="min-w-0"><h3 className="mb-2!">{title}</h3>{children}</div>
  </article>;
 }
@@ -31,6 +32,16 @@ export function IntegrationShowcase() {
  </div>
  <p className="text-sm text-muted-foreground">{t("Os ícones de estado também dependem de Compartilhar detalhes de sincronização.")}</p>
  <a className="text-link mt-3" href="https://github.com/drivesync-org/nautilus#readme">{t("Guia da extensão Nautilus")} <ArrowUpRight size={16}/></a>
+ </section>
+ <section className="section" id="dolphin"><SectionHeading title={t("No Dolphin")} description={t("Reconheça suas pastas sincronizadas no gerenciador de arquivos do KDE Plasma.")} />
+ <div className="my-6 grid gap-10">
+ <Feature image="dolphin-folders.png" title={t("O serviço de cada pasta")}><p>{t("Cada pasta sincronizada mostra o logo do Google Drive ou do Dropbox e o estado da conta. Os logos dependem da versão do Dolphin; nas demais, os ícones de estado e o menu continuam funcionando.")}</p></Feature>
+ <Feature image="dolphin-on-demand.png" video="dolphin-on-demand.mp4" title={t("Arquivos sob demanda no Dolphin")}><p>{t("A nuvem marca o que ainda não ocupa espaço no computador. Abra o arquivo, e o ícone mostra o download até ele ficar sincronizado.")}</p></Feature>
+ <Feature image="dolphin-files.png" title={t("O que precisa de atenção")}><p>{t("Veja na própria pasta o que está sincronizado, em andamento ou com problema.")}</p></Feature>
+ <Feature image="dolphin-menu.png" title={t("DriveSync no menu da pasta")} tall><p>{t("Clique com o botão direito em um item sincronizado para abrir a conta no DriveSync ou ver os problemas dela.")}</p></Feature>
+ </div>
+ <p className="text-sm text-muted-foreground">{t("Os logos, os ícones de estado e o menu dependem de Compartilhar detalhes de sincronização nas preferências do DriveSync.")}</p>
+ <a className="text-link mt-3" href="https://github.com/drivesync-org/dolphin#readme">{t("Guia da extensão Dolphin")} <ArrowUpRight size={16}/></a>
  </section>
  </>;
 }
