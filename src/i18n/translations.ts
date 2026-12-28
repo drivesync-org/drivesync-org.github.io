@@ -412,6 +412,12 @@ export const english = {
   "Código e integrações": "Code and integrations",
   "Colabore com novos provedores, extensões, correções e melhorias na Engine ou na interface.": "Contribute new providers, extensions, fixes and improvements to the Engine or interface.",
   "Melhore guias de instalação, configuração, uso e desenvolvimento.": "Improve installation, setup, usage and development guides.",
+  "Outros aplicativos": "Other apps",
+  "Do mesmo autor do DriveSync, também gratuitos e de código aberto.": "From the author of DriveSync, also free and open source.",
+  "Cliente não oficial do WhatsApp em janela própria, com várias contas e notificações do sistema. Para Linux, Windows e macOS.": "An unofficial WhatsApp client in its own window, with several accounts and desktop notifications. For Linux, Windows and macOS.",
+  "Conhecer o ZapZap": "Explore ZapZap",
+  "Suas listas locais e do Google Tasks em um só lugar, com datas, notas e subtarefas. Para GNOME e KDE Plasma.": "Your local lists and Google Tasks in one place, with dates, notes and subtasks. For GNOME and KDE Plasma.",
+  "Ver o GTasks no Flathub": "View GTasks on Flathub",
 } as const
 
 export type TranslationKey = keyof typeof english
