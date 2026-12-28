@@ -1,6 +1,6 @@
 # DriveSync website
 
-Public website for DriveSync, an independent cloud file synchronization client for Linux. It supports multiple storage providers; the published release connects Google Drive and Dropbox accounts, with OneDrive coming soon.
+Public website for DriveSync, an independent cloud file synchronization client for Linux. It supports multiple storage providers; the published release connects Google Drive, Dropbox and OneDrive accounts.
 This repository contains the website; application development remains in the DriveSync application repository.
 
 ## Development
